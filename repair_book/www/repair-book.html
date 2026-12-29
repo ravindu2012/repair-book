@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<title>Repair book</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17171a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Repair book">
+<link rel="manifest" href="/assets/repair_book/images/repair-book-manifest.json">
+<link rel="icon" href="/assets/repair_book/images/repair-book-192.png">
+<link rel="apple-touch-icon" href="/assets/repair_book/images/repair-book-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Sinhala:wdth,wght@75..125,400..800&display=swap">
+{{ include_style("repair_book_page.bundle.css") }}
+</head>
+<body>
+{% if ready -%}
+<div id="app"><p class="wait">පොත අරිනවා...</p></div>
+<div id="over"></div>
+<div id="state" role="status"></div>
+<div id="toast" role="status"></div>
+<script>self.REPAIR_BOOK = {{ start }};</script>
+{{ include_script("repair_book_page.bundle.js") }}
+{%- elif allowed -%}
+<div id="app"><p class="wait" style="max-width:26em;text-align:center;padding:20px">රිපෙයාර් පොත තාම ලෑස්ති නෑ. Repair Book Settings වල කම්පැනිය, සාප්පුවේ නම සහ Labour Item එක දාන්න.<br>The repair book is not ready yet. Fill in the company, the shop name and the Labour Item in Repair Book Settings.{% if desk %}<br><br><a class="btn red" href="/app/repair-book-settings">Repair Book Settings</a>{% endif %}</p></div>
+{%- else -%}
+<div id="app"><p class="wait" style="max-width:26em;text-align:center;padding:20px">මේ ලොගින් එකට රිපෙයාර් පොත දීලා නෑ.<br>The repair book is not on for this login ({{ user | e }}).<br><br><a class="btn" href="/?cmd=web_logout">Log out</a></p></div>
+{%- endif %}
+</body>
+</html>

@@ -1,0 +1,523 @@
+{
+ "parts": {
+  "headlight cowling": {
+   "name": "Headlight cowling",
+   "find": "head light cowling -nut -washer -stopper -sticker, head coul -nut -sticker, cover set fr -handle -illus -stripe, cover fr top -handle -stripe, cover headlight, set illus front cover -handle -body, front wall cover, front cover yadea",
+   "c": 1
+  },
+  "front cowl": {
+   "name": "Headlight cowling",
+   "find": "head light cowling -nut -washer -stopper -sticker, head coul -nut -sticker, cover set fr -handle -illus -stripe, cover fr top -handle -stripe, cover headlight, set illus front cover -handle -body, front wall cover, front cover yadea",
+   "c": 1
+  },
+  "headlight unit": {
+   "name": "Headlight unit",
+   "find": "head light unit, light assy head, lens head light, genelamp"
+  },
+  "head light": {
+   "name": "Headlight unit",
+   "find": "head light unit, light assy head, lens head light, genelamp"
+  },
+  "lower panel": {
+   "name": "Lower panel",
+   "find": "lower panel, cover fr lower, lower cover, cover front lower, wind board, wall side bar",
+   "c": 1
+  },
+  "front panel": {
+   "name": "Lower panel",
+   "find": "lower panel, cover fr lower, lower cover, cover front lower, wind board, wall side bar",
+   "c": 1
+  },
+  "inner panel": {
+   "name": "Inner panel",
+   "find": "inner panel, inner cover, inner cowling, cover inner"
+  },
+  "leg shield": {
+   "name": "Inner panel",
+   "find": "inner panel, inner cover, inner cowling, cover inner"
+  },
+  "visor": {
+   "name": "Visor",
+   "find": "head light visor, visor -helmet, wind shield, screen wind"
+  },
+  "front signal light": {
+   "name": "Front signal light",
+   "find": "winker assy fr, signal light front -bulb, signal light unit -bulb, winker fr -cord -sub, indicator assy -button -relay, indicator set -button -relay, turning light front, turn signal front",
+   "side": 1
+  },
+  "signal light lens": {
+   "name": "Signal light lens",
+   "find": "signal lens, lens comp -meter -head -tail -stop, lens winker",
+   "side": 1
+  },
+  "speedometer": {
+   "name": "Speedometer",
+   "find": "meter comp -lens -cable -gear, speedometer assy -sensor -cable -gear, meter assy -sensor -cable -gear, speedometer -sensor -cable -gear -cover -lens -screw -bolt"
+  },
+  "meter cover": {
+   "name": "Meter cover",
+   "find": "meter cover, meter lens, lens comp meter, cover set meter"
+  },
+  "horn": {
+   "name": "Horn",
+   "find": "horn comp, horn -cover -button -switch -relay"
+  },
+  "lock set": {
+   "name": "Lock set",
+   "find": "key set, lock set, switch assy comb, ignition switch, key switch set, key screw set, power lock"
+  },
+  "emblem": {
+   "name": "Emblem",
+   "find": "emblem"
+  },
+  "bulb": {
+   "name": "Bulb",
+   "find": "bulb head light, bulb signal light, bulb tail light, bulb -holder"
+  },
+  "side mirror": {
+   "name": "Side mirror",
+   "find": "side mirror -nut, mirror comp, mirror assy, mirror set, rear view mirror",
+   "side": 1
+  },
+  "handle bar": {
+   "name": "Handle bar",
+   "find": "handle comp strg, handle bar -weight -cover, pipe strg handle, handle pipe, handlebar"
+  },
+  "brake lever": {
+   "name": "Brake lever",
+   "find": "brake lever -brkt -bracket -spring -cover -yoke, lever strg han, lever comp handle, lever set -bracket, clutch lever -brkt -bracket -cover -yoke",
+   "side": 1
+  },
+  "brake yoke": {
+   "name": "Brake yoke",
+   "find": "bracket brake lever, brake yoke, brkt lever -cover, bracket lever, lever yoke, band handle bracket, band handle brkt",
+   "side": 1
+  },
+  "clutch lever": {
+   "name": "Clutch lever",
+   "find": "clutch lever -bracket -brkt -cover -yoke, lever strg han"
+  },
+  "handle grip": {
+   "name": "Handle grip",
+   "find": "handle grip, grip handle, grip comp, handle drip",
+   "side": 1
+  },
+  "handle cover": {
+   "name": "Handle cover",
+   "find": "handle cowling -clip, cover set fr handle, handle cover, cover handle, set illus handle",
+   "c": 1
+  },
+  "handle switch": {
+   "name": "Handle switch",
+   "find": "switch set -key, handle switch -key, switch unit -key, housing switch, sw unit, combination switch, signal switch, major switch",
+   "side": 1
+  },
+  "handle bar end weight": {
+   "name": "Handle bar end weight",
+   "find": "handle weight, weight handle, bar end",
+   "side": 1
+  },
+  "master cylinder": {
+   "name": "Master cylinder",
+   "find": "master cylinder -cap -cover -seal -diaphragm -kit -bolt -holder"
+  },
+  "throttle cable": {
+   "name": "Throttle cable",
+   "find": "cable throttle, accelerator cable, cable comp throttle, cable set throttle"
+  },
+  "throttle grip": {
+   "name": "Throttle grip",
+   "find": "throttle -cable -body, accelarate grip, accelerator grip"
+  },
+  "brake cable": {
+   "name": "Brake cable",
+   "find": "brake cable -clamper -spring -adjuster -nut, cable brake -clamper -spring -adjuster -nut, cable comp brk"
+  },
+  "clutch cable": {
+   "name": "Clutch cable",
+   "find": "clutch cable, cable clutch"
+  },
+  "front mudguard": {
+   "name": "Front mudguard",
+   "find": "fender front -bolt -stay, fender set fr, fender fr, majjad -rear -back",
+   "c": 1
+  },
+  "fork assembly": {
+   "name": "Fork assembly",
+   "find": "fork assy, stem sub assy strg, fork comp, t column, steering stem, fork sub assy, fork set front, direction stand"
+  },
+  "steering column": {
+   "name": "Fork assembly",
+   "find": "fork assy, stem sub assy strg, fork comp, t column, steering stem, fork sub assy, fork set front, direction stand"
+  },
+  "front shock absorber": {
+   "name": "Front shock absorber",
+   "find": "front shocket, cushion assy fr, fork assy fr, shock front, shock absorber fr, absorber front",
+   "side": 1
+  },
+  "front fork": {
+   "name": "Front fork",
+   "find": "fork assy, pipe comp fr fork, fork pipe",
+   "side": 1
+  },
+  "fork cover": {
+   "name": "Fork cover",
+   "find": "fork cover -screw -bolt, cover fork -screw -bolt",
+   "side": 1
+  },
+  "fork pivot cover": {
+   "name": "Fork pivot cover",
+   "find": "cover pivot, pivot cover",
+   "side": 1
+  },
+  "handle cup set": {
+   "name": "Handle cup set",
+   "find": "handle cupset, cup set, cone set, ball race, race cone, race strg, race bottom"
+  },
+  "ball race set": {
+   "name": "Handle cup set",
+   "find": "handle cupset, cup set, cone set, ball race, race cone, race strg, race bottom"
+  },
+  "front bush kit": {
+   "name": "Front bush kit",
+   "find": "bush kit front, link bush kit, green bush kit, bush kit -engine"
+  },
+  "front rim": {
+   "name": "Front rim",
+   "find": "rim comp fr, wheel assy fr, wheel sub assy fr, front rim, wheel rim front, rim set, wheel hub front"
+  },
+  "front tyre": {
+   "name": "Front tyre",
+   "find": "tyre -rr -tube, tire -rr -tube"
+  },
+  "front tube": {
+   "name": "Front tube",
+   "find": "tube tyre -fork, tyre tube -fork, inner tube -fork"
+  },
+  "front brake disc": {
+   "name": "Front brake disc",
+   "find": "disk fr brake -stem -bolt, disc plate, disc brake -pad -stem, disk comp"
+  },
+  "brake caliper": {
+   "name": "Brake caliper",
+   "find": "caliper assy -bracket -holder, caliper comp, caliper -holder -bracket -pin -bolt -seal -piston"
+  },
+  "front axle": {
+   "name": "Front axle",
+   "find": "axle fr -nut -collar -washer, front axle -nut -collar -washer"
+  },
+  "speedometer cable": {
+   "name": "Speedometer cable",
+   "find": "cable comp speedometer, speedometer cable, meter cable"
+  },
+  "speedometer gear": {
+   "name": "Speedometer gear",
+   "find": "gear set speedometer, gear box speedometer, speedometer gear, meter gear"
+  },
+  "body panel": {
+   "name": "Body panel",
+   "find": "cover set body -stripe -sticker -illus, cover body -stripe -sticker -illus, body cover -stripe -sticker -illus, body panel -sticker -lock, cover body side, cover rr side -floor, set illus body, decorative board",
+   "side": 1,
+   "c": 1
+  },
+  "floor side panel": {
+   "name": "Floor side panel",
+   "find": "cover set floor side -stripe -sticker, floor side cover -stripe -sticker, cover floor side -stripe -sticker, floor side panel -sticker, side bar -wall -decorative, floor side -stripe -sticker -clip",
+   "side": 1,
+   "c": 1
+  },
+  "floor board": {
+   "name": "Floor board",
+   "find": "floor panel -side, panel floor -side, floor board -side, cover floor -side, step floor, foot plate -plug -footrest, footplate -plug, bottom board -decorative"
+  },
+  "floor panel": {
+   "name": "Floor board",
+   "find": "floor panel -side, panel floor -side, floor board -side, cover floor -side, step floor, foot plate -plug -footrest, footplate -plug, bottom board -decorative"
+  },
+  "under cowling": {
+   "name": "Under cowling",
+   "find": "under cowling, cover under -mud, under cover -mud"
+  },
+  "under cowl": {
+   "name": "Under cowling",
+   "find": "under cowling, cover under -mud, under cover -mud"
+  },
+  "side cover": {
+   "name": "Side cover",
+   "find": "side cover -floor, cover side -floor",
+   "side": 1,
+   "c": 1
+  },
+  "centre cover": {
+   "name": "Centre cover",
+   "find": "cover center, center cover, cover centre"
+  },
+  "battery box": {
+   "name": "Battery box",
+   "find": "tray battery, case battery, box battery, battery box"
+  },
+  "fuel tank": {
+   "name": "Fuel tank",
+   "find": "tank fuel -cap, fuel tank -cap",
+   "c": 1
+  },
+  "tank shroud": {
+   "name": "Tank shroud",
+   "find": "shroud, tank cover",
+   "side": 1,
+   "c": 1
+  },
+  "crash guard": {
+   "name": "Crash guard",
+   "find": "crash guard, leg guard"
+  },
+  "saree guard": {
+   "name": "Saree guard",
+   "find": "saree guard, sari guard"
+  },
+  "sticker set": {
+   "name": "Sticker set",
+   "find": "sticker set, stripe set, set illus -cover, sticker -helmet -cap"
+  },
+  "bolts and clips": {
+   "name": "Bolts and clips",
+   "find": "screw tapping, bolt pack, clip head light, plastic nob, coul nut, cowling nut, clip trim, clip panel"
+  },
+  "fuel tank cap": {
+   "name": "Fuel tank cap",
+   "find": "tank cap, fuel cap, cap fuel"
+  },
+  "floor mat": {
+   "name": "Floor mat",
+   "find": "floor mat -side -stripe, floor rubber -side, floor carpet, rubber carpet"
+  },
+  "radiator": {
+   "name": "Radiator",
+   "find": "Radiator"
+  },
+  "bracket": {
+   "name": "Bracket",
+   "find": "Bracket"
+  },
+  "frame": {
+   "name": "Frame",
+   "find": "frame body, body comp frame"
+  },
+  "wiring harness": {
+   "name": "Wiring harness",
+   "find": "harness wire, wire harness, wiring harness"
+  },
+  "seat": {
+   "name": "Seat",
+   "find": "seat assy -switch -opener -lock -catch -cover -cable -luggage, seat comp double -catch -cable, seat comp -catch -cable -lock"
+  },
+  "seat cover": {
+   "name": "Seat cover",
+   "find": "seat cover -lock -cable"
+  },
+  "seat lock": {
+   "name": "Seat lock",
+   "find": "key seat lock, seat lock -cable, seat catch -cable"
+  },
+  "tail light": {
+   "name": "Tail light",
+   "find": "tail light -bulb, light unit tail, rr combination, light comp tail"
+  },
+  "rear signal light": {
+   "name": "Rear signal light",
+   "find": "winker assy rr, signal light rear -bulb, signal light unit -bulb, indicator assy -button -relay, indicator set -button -relay, turning light rear, turn signal rear",
+   "side": 1
+  },
+  "rear cowl": {
+   "name": "Rear cowl",
+   "find": "cowl rear -stripe, rr cowl -stripe, cover rr cowl -stripe",
+   "side": 1,
+   "c": 1
+  },
+  "grab rail": {
+   "name": "Grab rail",
+   "find": "rail rr grab, grab rail, rail grab, grip rr -cover -handle"
+  },
+  "luggage box": {
+   "name": "Luggage box",
+   "find": "box luggage, luggage box, seat luggage"
+  },
+  "rear mudguard": {
+   "name": "Rear mudguard",
+   "find": "fender rear, fender rr, splash guard"
+  },
+  "number plate": {
+   "name": "Number plate",
+   "find": "number plate -stay -holder -bracket -brkt -nail -screw -bolt"
+  },
+  "number plate holder": {
+   "name": "Number plate holder",
+   "find": "no plate stay, number plate stay, number plate holder"
+  },
+  "rear rim": {
+   "name": "Rear rim",
+   "find": "rim comp rr, wheel assy rr, rear rim, wheel sub assy rr, rim set, wheel hub rear"
+  },
+  "rear tyre": {
+   "name": "Rear tyre",
+   "find": "tyre -fr -tube, tire -fr -tube"
+  },
+  "rear shock absorber": {
+   "name": "Rear shock absorber",
+   "find": "rear shocket, cushion assy rr, shock rear, cushion assy -front, absorber rear",
+   "side": 1
+  },
+  "swing arm": {
+   "name": "Swing arm",
+   "find": "swing arm -bush -bolt -pin, arm rear fork"
+  },
+  "chain cover": {
+   "name": "Chain cover",
+   "find": "chain case, chain cover, case chain"
+  },
+  "chain and sprocket set": {
+   "name": "Chain and sprocket set",
+   "find": "chain sprocket -timing -guard, chain kit -timing -guard, chain set -timing -guard"
+  },
+  "rear axle": {
+   "name": "Rear axle",
+   "find": "axle rr -nut -collar -washer, rear axle -nut -collar -washer"
+  },
+  "rear fork cover": {
+   "name": "Rear fork cover",
+   "find": "fork protective board -buckle -buckl",
+   "side": 1
+  },
+  "silencer": {
+   "name": "Silencer",
+   "find": "muffler comp -guard, silencer -guard -gurd -nut -packing -bolt -bracket, muffler assy"
+  },
+  "silencer guard": {
+   "name": "Silencer guard",
+   "find": "protector ex pipe, silencer guard -nut -bolt, protector muffler, muffler protector, muffler guard, silencer gurd"
+  },
+  "foot rest": {
+   "name": "Foot rest",
+   "find": "foot rest -bar -rubber, step assy -sari -saree, bar step, foot rest plate",
+   "side": 1
+  },
+  "foot rest bar": {
+   "name": "Foot rest bar",
+   "find": "bar step, foot rest bar, bar comp step"
+  },
+  "pillion foot rest": {
+   "name": "Pillion foot rest",
+   "find": "pillion step, foot rest rear, step pillion",
+   "side": 1
+  },
+  "gear lever": {
+   "name": "Gear lever",
+   "find": "gear lever, pedal gear, gear pedal"
+  },
+  "brake pedal": {
+   "name": "Brake pedal",
+   "find": "pedal brake, brake pedal"
+  },
+  "kick lever": {
+   "name": "Kick lever",
+   "find": "kick lever, arm assy kick, kicker, pedal kick"
+  },
+  "side stand": {
+   "name": "Side stand",
+   "find": "side stand -spring -spg -bracket"
+  },
+  "main stand": {
+   "name": "Main stand",
+   "find": "main stand -bolt -spg -spring, stand comp main, double stand"
+  },
+  "engine cover": {
+   "name": "Engine cover",
+   "find": "cover crank case -gasket, clutch cover -cable -plate, kick cover, cover comp l -handle -fan -cam -rr -meter -head",
+   "side": 1
+  },
+  "fan cover": {
+   "name": "Fan cover",
+   "find": "cover comp fan, fan cover"
+  },
+  "battery": {
+   "name": "Battery",
+   "find": "battery -box -cover -terminal -band -tray -case -tester -charger -holder -bracket -water -cable -strap"
+  },
+  "motor": {
+   "name": "Motor",
+   "find": "motor dc, motor -motorc -starter -pump -cover -cap"
+  },
+  "controller": {
+   "name": "Controller",
+   "find": "controller"
+  },
+  "charger": {
+   "name": "Charger",
+   "find": "charger -phone -usb -mobile -socket"
+  },
+  "labour charges": {
+   "name": "Labour charges",
+   "find": "Labour charges",
+   "work": 1
+  },
+  "chassis repair": {
+   "name": "Chassis repair",
+   "find": "Chassis repair",
+   "work": 1
+  },
+  "frame alignment": {
+   "name": "Chassis repair",
+   "find": "Chassis repair",
+   "work": 1
+  },
+  "removing and fitting": {
+   "name": "Removing and fitting",
+   "find": "Removing and fitting",
+   "work": 1
+  },
+  "painting": {
+   "name": "Painting",
+   "find": "Painting",
+   "work": 1
+  },
+  "tinkering": {
+   "name": "Tinkering",
+   "find": "Tinkering",
+   "work": 1
+  },
+  "welding": {
+   "name": "Welding",
+   "find": "Welding",
+   "work": 1
+  },
+  "fork alignment": {
+   "name": "Fork alignment",
+   "find": "Fork alignment",
+   "work": 1
+  },
+  "wheel alignment": {
+   "name": "Wheel alignment",
+   "find": "Wheel alignment",
+   "work": 1
+  },
+  "wiring repair": {
+   "name": "Wiring repair",
+   "find": "Wiring repair",
+   "work": 1
+  },
+  "sticker fixing": {
+   "name": "Sticker fixing",
+   "find": "Sticker fixing",
+   "work": 1
+  },
+  "transport": {
+   "name": "Transport",
+   "find": "Transport",
+   "work": 1
+  }
+ },
+ "prompt": {
+  "scooter": "The picture shows handwriting from a motorbike repair shop in Sri Lanka. A staff member stood beside an accident-damaged scooter{{BIKE}} and wrote what must be replaced, repaired or painted, one item on each line. Each strip has its number printed in red in the left margin.\n\nThe words can be English, Singlish (Sinhala in English letters) or Sinhala letters, often short or misspelt: \"Headlight cowling\", \"Lower Panal\", \"Majjad\", \"Front shocket - RH\", \"Brake yoke - LH\", \"Floorside patty\", \"kannadiya wam\". Common words: majjad = mudguard, panal = panel, shocket = shock absorber, chassy = chassis, issaraha = front, pitipassa = rear, wam / L / LH = left, dakuna / R / RH = right, dekama or 2 = both or quantity 2, paint = painting, hadanna / heda = repair the old part, aluth = new.\n\nThe shop's own list, \"English name | Sinhala | other ways it is written\":\nHeadlight cowling | හෙඩ් ලයිට් කවුලින් එක | headlight cowling, head light cowling, headlight couling, cowling, kaulin, front cowl, nose cowl, visor cowl\nHeadlight unit | හෙඩ් ලයිට් එක | head light, hed light, headlamp, head light unit\nLower panel | ලෝවර් පැනල් එක | lower panal, front panel, front cover lower, issaraha panel\nInner panel | ඉනර් පැනල් එක | inner panal, inner cover, leg shield, leg cover\nVisor | වයිසර් එක | wind shield, windscreen, waisar\nFront signal light | ඉස්සරහ සිග්නල් ලයිට් එක | winker, indicator, signal light issaraha\nSignal light lens | සිග්නල් ලෙන්ස් එක | signal lens, winker lens, lens\nSpeedometer | මීටරය | meter, meeter eka, speedo\nMeter cover | මීටර් කවර් එක | speedometer cover\nHorn | හෝන් එක | hon eka\nLock set | ලොක් සෙට් එක | agula, ignition switch, key set\nEmblem | එම්බ්ලම් එක | badge, mark eka\nBulb | බල්බ් එක | bulb, headlight bulb, signal bulb, tail light bulb\nSide mirror | කණ්ණාඩිය | mirror, side mirror, kannadiya\nHandle bar | හැන්ඩල් එක | handle, handle pipe\nBrake lever | බ්‍රේක් ලීවරය | brake liver, brek lever, lever\nBrake yoke | බ්‍රේක් යෝක් එක | brake yoke, yoke, yok, lever bracket, brake lever bracket\nHandle grip | ග්‍රිප් එක | grip, handle rubber\nHandle cover | හැන්ඩල් කවර් එක | handle cowl, handle cowling, handle cover front\nHandle switch | ස්විච් එක | switch assy, signal switch, light switch\nHandle bar end weight | හැන්ඩල් වේට් එක | bar end, handle weight\nMaster cylinder | මාස්ටර් සිලින්ඩරය | master pump, brake pump\nThrottle cable | ඇක්සලරේටර් කේබල් එක | race cable, accelerator cable\nThrottle grip | ඇක්සලරේටර් එක | throttle, accelerator, race eka\nBrake cable | බ්‍රේක් කේබල් එක | brake wire\nFront mudguard | ඉස්සරහ මඩ්ගාඩ් එක | majjad, front majjad, majjat, madgad, mudgard, front fender, fender\nFork assembly | ෆෝක් ඇසෙම්බ්ලි එක | fork assy, fork, t column, column, steering column\nFront shock absorber | ඉස්සරහ ෂොක් එක | front shocket, shocket, shoket, front shock, front cushion\nFork cover | ෆෝක් කවර් එක | fork cover, shock cover\nFork pivot cover | ෆෝක් පිවට් කවර් එක | pivot cover, link cover\nHandle cup set | කප් සෙට් එක | cupset, handle cupset, cup set, cone set, ball race set\nFront bush kit | ෆෝක් බුෂ් කිට් එක | bush kit, link bush kit, green bush kit\nFront rim | ඉස්සරහ රිම් එක | alloy wheel front, front wheel, buffer\nFront tyre | ඉස්සරහ ටයර් එක | tyre issaraha\nFront tube | ඉස්සරහ ටියුබ් එක | tube\nFront brake disc | ඩිස්ක් ප්ලේට් එක | disc plate, disk\nBrake caliper | කැලිපර් එක | calliper\nFront axle | ඉස්සරහ ඇක්සලය | front axel, wheel axle\nSpeedometer cable | මීටර් කේබල් එක | meter cable, speedo cable\nSpeedometer gear | මීටර් ගියර් එක | meter gear, speedo gear, gear box\nBody panel | බොඩි පැනල් එක | body panal, body cover, side panel, side cowl, back cowl\nFloor side panel | ෆ්ලෝර් සයිඩ් එක | floor side, floorside, floorside patty, floor side patti, floor side cover\nFloor board | ෆ්ලෝර් බෝඩ් එක | floor panel, foot board, floor panal\nUnder cowling | යට කවුලින් එක | under cowl, under cover, belly cover\nCentre cover | මැද කවර් එක | center cover, battery cover\nBattery box | බැටරි බොක්ස් එක | battery case, battery tray\nSticker set | ස්ටිකර් සෙට් එක | graphics, patama, stripe\nBolts and clips | බෝල්ට්, ක්ලිප් | bolts, bolt, nut, screw, clips\nFuel tank cap | ටැංකි මූඩිය | petrol cap, thel moodiya, tank cap\nFloor mat | ෆ්ලෝර් මැට් එක | floor rubber, mat\nRadiator | රේඩියේටරය | radiator\nBracket | බ්‍රැකට් එක | bracket, clamp\nFrame | චැසිය | chassis, chassy, chasis, frame body\nWiring harness | වයරින් සෙට් එක | wiring, wire set\nSeat | සීට් එක | seat assy\nSeat cover | සීට් කවර් එක | seat rexin\nSeat lock | සීට් ලොක් එක | seat key, seat catch\nTail light | ටේල් ලයිට් එක | back light, tail lamp, brake light\nRear signal light | පිටිපස්සේ සිග්නල් ලයිට් එක | signal light pitipassa, back signal\nGrab rail | ග්‍රැබ් රේල් එක | back handle, pillion handle, back rest\nLuggage box | ඩිකිය | dicky, seat box, helmet box\nRear mudguard | පිටිපස්සේ මඩ්ගාඩ් එක | rear fender, back mudguard, back majjad, rear majjad\nNumber plate | නම්බර් ප්ලේට් එක | number plate, number board\nNumber plate holder | නම්බර් ප්ලේට් බ්‍රැකට් එක | plate bracket\nRear rim | පිටිපස්සේ රිම් එක | alloy wheel rear, back wheel\nRear tyre | පිටිපස්සේ ටයර් එක | back tyre\nRear shock absorber | පිටිපස්සේ ෂොක් එක | back shocket, rear shocket, back shock, shok eka\nSwing arm | ස්වින් ආම් එක | back fork, rear fork\nRear axle | පිටිපස්සේ ඇක්සලය | rear axel\nRear fork cover | පිටිපස්සේ ෆෝක් කවර් එක | rear fork protector\nSilencer | සයිලන්සරය | muffler, exhaust, silansaraya\nSilencer guard | සයිලන්සර් ගාඩ් එක | muffler cover, silencer cover\nFoot rest | ෆුට් රෙස්ට් එක | footrest, foot peg, step\nPillion foot rest | පිටිපස්සේ ෆුට් රෙස්ට් එක | back footrest, pillion step\nKick lever | කික් එක | kick starter, kicker\nSide stand | සයිඩ් ස්ටෑන්ඩ් එක | side stand\nMain stand | ඩබල් ස්ටෑන්ඩ් එක | double stand, center stand\nEngine cover | එන්ජින් කවර් එක | crank case cover, clutch cover, magnet cover\nFan cover | ෆෑන් කවර් එක | engine fan cover\nBattery | බැටරිය | battery\nMotor | මෝටර් එක | hub motor, motor\nController | කන්ට්‍රෝලර් එක | controller\nCharger | චාජර් එක | charger, battery charger\nLabour charges | වැඩ කූලිය | labour, fitting, wada kuliya, labor\nChassis repair | චැසිය හදනවා | chassy repair, chassis alignment, chassis bend, frame alignment, frame repair\nRemoving and fitting | ගලවා සවි කිරීම | galawala hawi karanna, fitting charge\nPainting | පේන්ට් කිරීම | paint, spray paint\nTinkering | ටින්කරින් | tinkering, panel beating, dent\nWelding | වෙල්ඩින් | welding, plastic welding\nFork alignment | ෆෝක් කෙළින් කිරීම | fork bend, fork kelin karanna\nWheel alignment | රිම් කෙළින් කිරීම | rim bend, buckle, alignment\nWiring repair | වයරින් වැඩ | wiring repair, electrical\nSticker fixing | ස්ටිකර් ඇලවීම | sticker gahanna\nTransport | ප්‍රවාහනය | transport, lorry, towing\n\nAnswer with JSON only: {\"lines\":[{\"row\":1,\"said\":\"exactly as written\",\"name\":\"English part name\",\"side\":\"L\" or \"R\" or \"\",\"work\":\"new\" or \"fix\" or \"paint\" or \"labour\",\"qty\":1,\"price\":null,\"sure\":true}]}\nRules: use the English name from the list when one fits, otherwise a short plain English part name. \"work\" is \"new\" unless the line says repair or paint, or it is labour. \"price\" is a number only when an amount in rupees is written on the line. \"sure\" is false when you had to guess. If one strip names two different parts, give two lines with the same row. If a strip cannot be read, give it with name \"\" and sure false. Never add a part that is not written.",
+  "bike": "The picture shows handwriting from a motorbike repair shop in Sri Lanka. A staff member stood beside an accident-damaged motorbike{{BIKE}} and wrote what must be replaced, repaired or painted, one item on each line. Each strip has its number printed in red in the left margin.\n\nThe words can be English, Singlish (Sinhala in English letters) or Sinhala letters, often short or misspelt: \"Headlight cowling\", \"Lower Panal\", \"Majjad\", \"Front shocket - RH\", \"Brake yoke - LH\", \"Floorside patty\", \"kannadiya wam\". Common words: majjad = mudguard, panal = panel, shocket = shock absorber, chassy = chassis, issaraha = front, pitipassa = rear, wam / L / LH = left, dakuna / R / RH = right, dekama or 2 = both or quantity 2, paint = painting, hadanna / heda = repair the old part, aluth = new.\n\nThe shop's own list, \"English name | Sinhala | other ways it is written\":\nHeadlight cowling | හෙඩ් ලයිට් කවුලින් එක | headlight cowling, head light cowling, headlight couling, cowling, kaulin, front cowl, nose cowl, visor cowl\nHeadlight unit | හෙඩ් ලයිට් එක | head light, hed light, headlamp, head light unit\nVisor | වයිසර් එක | wind shield, windscreen, waisar\nFront signal light | ඉස්සරහ සිග්නල් ලයිට් එක | winker, indicator, signal light issaraha\nSignal light lens | සිග්නල් ලෙන්ස් එක | signal lens, winker lens, lens\nSpeedometer | මීටරය | meter, meeter eka, speedo\nMeter cover | මීටර් කවර් එක | speedometer cover\nHorn | හෝන් එක | hon eka\nLock set | ලොක් සෙට් එක | agula, ignition switch, key set\nEmblem | එම්බ්ලම් එක | badge, mark eka\nBulb | බල්බ් එක | bulb, headlight bulb, signal bulb, tail light bulb\nSide mirror | කණ්ණාඩිය | mirror, side mirror, kannadiya\nHandle bar | හැන්ඩල් එක | handle, handle pipe\nBrake lever | බ්‍රේක් ලීවරය | brake liver, brek lever, lever\nBrake yoke | බ්‍රේක් යෝක් එක | brake yoke, yoke, yok, lever bracket, brake lever bracket\nClutch lever | ක්ලච් ලීවරය | clutch liver\nHandle grip | ග්‍රිප් එක | grip, handle rubber\nHandle switch | ස්විච් එක | switch assy, signal switch, light switch\nHandle bar end weight | හැන්ඩල් වේට් එක | bar end, handle weight\nMaster cylinder | මාස්ටර් සිලින්ඩරය | master pump, brake pump\nThrottle cable | ඇක්සලරේටර් කේබල් එක | race cable, accelerator cable\nBrake cable | බ්‍රේක් කේබල් එක | brake wire\nClutch cable | ක්ලච් කේබල් එක | clutch wire\nFront mudguard | ඉස්සරහ මඩ්ගාඩ් එක | majjad, front majjad, majjat, madgad, mudgard, front fender, fender\nFork assembly | ෆෝක් ඇසෙම්බ්ලි එක | fork assy, fork, t column, column, steering column\nFront fork | ෆෝක් බටය | fork pipe, fork leg, front shock\nFork cover | ෆෝක් කවර් එක | fork cover, shock cover\nHandle cup set | කප් සෙට් එක | cupset, handle cupset, cup set, cone set, ball race set\nFront rim | ඉස්සරහ රිම් එක | alloy wheel front, front wheel, buffer\nFront tyre | ඉස්සරහ ටයර් එක | tyre issaraha\nFront tube | ඉස්සරහ ටියුබ් එක | tube\nFront brake disc | ඩිස්ක් ප්ලේට් එක | disc plate, disk\nBrake caliper | කැලිපර් එක | calliper\nFront axle | ඉස්සරහ ඇක්සලය | front axel, wheel axle\nSpeedometer cable | මීටර් කේබල් එක | meter cable, speedo cable\nSpeedometer gear | මීටර් ගියර් එක | meter gear, speedo gear, gear box\nSide cover | සයිඩ් කවර් එක | side panel, side cowl\nBattery box | බැටරි බොක්ස් එක | battery case, battery tray\nFuel tank | පෙට්‍රල් ටැංකිය | petrol tank, tank eka\nTank shroud | ටැංකි කවර් එක | tank cover, tank cowl, shroud\nCrash guard | ක්‍රෑෂ් ගාඩ් එක | leg guard, crash bar\nSaree guard | සාරි ගාඩ් එක | sari guard\nSticker set | ස්ටිකර් සෙට් එක | graphics, patama, stripe\nBolts and clips | බෝල්ට්, ක්ලිප් | bolts, bolt, nut, screw, clips\nFuel tank cap | ටැංකි මූඩිය | petrol cap, thel moodiya, tank cap\nRadiator | රේඩියේටරය | radiator\nBracket | බ්‍රැකට් එක | bracket, clamp\nFrame | චැසිය | chassis, chassy, chasis, frame body\nWiring harness | වයරින් සෙට් එක | wiring, wire set\nSeat | සීට් එක | seat assy\nSeat cover | සීට් කවර් එක | seat rexin\nSeat lock | සීට් ලොක් එක | seat key, seat catch\nTail light | ටේල් ලයිට් එක | back light, tail lamp, brake light\nRear signal light | පිටිපස්සේ සිග්නල් ලයිට් එක | signal light pitipassa, back signal\nRear cowl | පිටිපස්සේ කවුලින් එක | tail cowl, back cowl\nGrab rail | ග්‍රැබ් රේල් එක | back handle, pillion handle, back rest\nRear mudguard | පිටිපස්සේ මඩ්ගාඩ් එක | rear fender, back mudguard, back majjad, rear majjad\nNumber plate | නම්බර් ප්ලේට් එක | number plate, number board\nNumber plate holder | නම්බර් ප්ලේට් බ්‍රැකට් එක | plate bracket\nRear rim | පිටිපස්සේ රිම් එක | alloy wheel rear, back wheel\nRear tyre | පිටිපස්සේ ටයර් එක | back tyre\nRear shock absorber | පිටිපස්සේ ෂොක් එක | back shocket, rear shocket, back shock, shok eka\nSwing arm | ස්වින් ආම් එක | back fork, rear fork\nChain cover | චේන් කවර් එක | chain case\nChain and sprocket set | චේන් සෙට් එක | chain set, chain kit\nRear axle | පිටිපස්සේ ඇක්සලය | rear axel\nSilencer | සයිලන්සරය | muffler, exhaust, silansaraya\nSilencer guard | සයිලන්සර් ගාඩ් එක | muffler cover, silencer cover\nFoot rest | ෆුට් රෙස්ට් එක | footrest, foot peg, step\nFoot rest bar | ෆුට් රෙස්ට් බාර් එක | step bar\nPillion foot rest | පිටිපස්සේ ෆුට් රෙස්ට් එක | back footrest, pillion step\nGear lever | ගියර් ලීවරය | gear pedal, gear liver\nBrake pedal | බ්‍රේක් පැඩලය | foot brake, brake pedal\nKick lever | කික් එක | kick starter, kicker\nSide stand | සයිඩ් ස්ටෑන්ඩ් එක | side stand\nMain stand | ඩබල් ස්ටෑන්ඩ් එක | double stand, center stand\nEngine cover | එන්ජින් කවර් එක | crank case cover, clutch cover, magnet cover\nBattery | බැටරිය | battery\nLabour charges | වැඩ කූලිය | labour, fitting, wada kuliya, labor\nChassis repair | චැසිය හදනවා | chassy repair, chassis alignment, chassis bend, frame alignment, frame repair\nRemoving and fitting | ගලවා සවි කිරීම | galawala hawi karanna, fitting charge\nPainting | පේන්ට් කිරීම | paint, spray paint\nTinkering | ටින්කරින් | tinkering, panel beating, dent\nWelding | වෙල්ඩින් | welding, plastic welding\nFork alignment | ෆෝක් කෙළින් කිරීම | fork bend, fork kelin karanna\nWheel alignment | රිම් කෙළින් කිරීම | rim bend, buckle, alignment\nWiring repair | වයරින් වැඩ | wiring repair, electrical\nSticker fixing | ස්ටිකර් ඇලවීම | sticker gahanna\nTransport | ප්‍රවාහනය | transport, lorry, towing\n\nAnswer with JSON only: {\"lines\":[{\"row\":1,\"said\":\"exactly as written\",\"name\":\"English part name\",\"side\":\"L\" or \"R\" or \"\",\"work\":\"new\" or \"fix\" or \"paint\" or \"labour\",\"qty\":1,\"price\":null,\"sure\":true}]}\nRules: use the English name from the list when one fits, otherwise a short plain English part name. \"work\" is \"new\" unless the line says repair or paint, or it is labour. \"price\" is a number only when an amount in rupees is written on the line. \"sure\" is false when you had to guess. If one strip names two different parts, give two lines with the same row. If a strip cannot be read, give it with name \"\" and sure false. Never add a part that is not written."
+ }
+}

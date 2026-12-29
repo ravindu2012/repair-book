@@ -1,0 +1,246 @@
+{
+ "actions": [],
+ "creation": "2026-12-30 05:20:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "bill_section",
+  "company",
+  "price_list",
+  "warehouse",
+  "cost_center",
+  "bill_column",
+  "labour_item",
+  "outside_item",
+  "walk_in_customer",
+  "parts_section",
+  "bike_group",
+  "parts_column",
+  "genuine_word",
+  "usual_brand",
+  "paper_section",
+  "shop_name",
+  "shop_line",
+  "dealer_line",
+  "address",
+  "paper_column",
+  "phones",
+  "email",
+  "tin",
+  "logo",
+  "pen_section",
+  "read_handwriting",
+  "claude_key",
+  "pen_column",
+  "model",
+  "reads_a_day"
+ ],
+ "fields": [
+  {
+   "fieldname": "bill_section",
+   "fieldtype": "Section Break",
+   "label": "Company and Bill"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "description": "The final bill of a repair becomes a draft Sales Invoice of this company."
+  },
+  {
+   "fieldname": "price_list",
+   "fieldtype": "Link",
+   "label": "Price List",
+   "options": "Price List",
+   "default": "Standard Selling",
+   "description": "The prices of the parts on the tablet."
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "description": "Parts of a repair come from here. Empty: from the company's warehouse that has most of the part."
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center",
+   "description": "Empty: the usual one of the company."
+  },
+  {
+   "fieldname": "bill_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "labour_item",
+   "fieldtype": "Link",
+   "label": "Labour Item",
+   "options": "Item",
+   "reqd": 1,
+   "description": "Labour, repair and painting go on the bill as this Item. It must not be a stock Item."
+  },
+  {
+   "fieldname": "outside_item",
+   "fieldtype": "Link",
+   "label": "Item for Outside Parts",
+   "options": "Item",
+   "description": "For a part that is not from the stock. Empty: the Item REPAIR-PART is made when you save."
+  },
+  {
+   "fieldname": "walk_in_customer",
+   "fieldtype": "Link",
+   "label": "Walk-in Customer",
+   "options": "Customer",
+   "description": "For a bill without a mobile number. Empty: the tablet asks for the number."
+  },
+  {
+   "fieldname": "parts_section",
+   "fieldtype": "Section Break",
+   "label": "Parts"
+  },
+  {
+   "fieldname": "bike_group",
+   "fieldtype": "Link",
+   "label": "Item Group of Whole Bikes",
+   "options": "Item Group",
+   "description": "Items of this group are never offered as parts. Leave it empty when there is none."
+  },
+  {
+   "fieldname": "parts_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "genuine_word",
+   "fieldtype": "Data",
+   "label": "Word for Genuine Parts",
+   "default": "Genuine",
+   "description": "Parts whose Item Group has this word in its name are shown as Original, the others as After market."
+  },
+  {
+   "fieldname": "usual_brand",
+   "fieldtype": "Select",
+   "label": "Usual Make",
+   "options": "Honda\nBajaj\nTVS\nYamaha\nHero\nSuzuki\nYadea\nOther",
+   "default": "Honda",
+   "description": "The make a new job starts with."
+  },
+  {
+   "fieldname": "paper_section",
+   "fieldtype": "Section Break",
+   "label": "Head of the Papers",
+   "description": "Printed at the top of every quotation and invoice. Lines that are left empty are not printed."
+  },
+  {
+   "fieldname": "shop_name",
+   "fieldtype": "Data",
+   "label": "Shop Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shop_line",
+   "fieldtype": "Data",
+   "label": "Line under the Name",
+   "description": "For example: Spare Parts and Workshop"
+  },
+  {
+   "fieldname": "dealer_line",
+   "fieldtype": "Data",
+   "label": "Dealer Line",
+   "description": "For example: Authorized dealer for ..."
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Data",
+   "label": "Address"
+  },
+  {
+   "fieldname": "paper_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "phones",
+   "fieldtype": "Data",
+   "label": "Phone Numbers",
+   "description": "With | between two numbers"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "fieldname": "tin",
+   "fieldtype": "Data",
+   "label": "TIN"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo",
+   "description": "PNG or JPG. Without a logo the shop name is printed large."
+  },
+  {
+   "fieldname": "pen_section",
+   "fieldtype": "Section Break",
+   "label": "Handwriting",
+   "description": "With a Claude API key of this shop, what is written with the pen becomes the list of parts. Only the picture of the writing and the model of the bike go to Claude."
+  },
+  {
+   "fieldname": "read_handwriting",
+   "fieldtype": "Check",
+   "label": "Read the Handwriting",
+   "default": "0"
+  },
+  {
+   "fieldname": "claude_key",
+   "fieldtype": "Password",
+   "label": "Claude API Key",
+   "depends_on": "read_handwriting"
+  },
+  {
+   "fieldname": "pen_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Claude Model",
+   "default": "claude-sonnet-5-5",
+   "depends_on": "read_handwriting"
+  },
+  {
+   "fieldname": "reads_a_day",
+   "fieldtype": "Int",
+   "label": "Most Pictures in a Day",
+   "default": "100",
+   "non_negative": 1,
+   "depends_on": "read_handwriting",
+   "description": "0 = no limit"
+  }
+ ],
+ "grid_page_length": 50,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-30 05:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Repair Book",
+ "name": "Repair Book Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,291 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:uid",
+ "creation": "2026-12-30 05:20:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "no",
+  "status",
+  "insured",
+  "sales_invoice",
+  "column_bike",
+  "plate",
+  "bike",
+  "chassis",
+  "section_people",
+  "customer_name",
+  "phone",
+  "column_insurance",
+  "insurer",
+  "claim_no",
+  "assessor",
+  "section_money",
+  "quoted",
+  "approved",
+  "billed",
+  "column_dates",
+  "quoted_on",
+  "checked_on",
+  "ready_on",
+  "done_on",
+  "section_items",
+  "items",
+  "section_data",
+  "uid",
+  "rev",
+  "data",
+  "title"
+ ],
+ "fields": [
+  {
+   "fieldname": "no",
+   "fieldtype": "Int",
+   "label": "No",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "read_only": 1,
+   "options": "Quotation\nWaiting for the answer\nIn repair\nReady\nHanded over",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "insured",
+   "fieldtype": "Check",
+   "label": "Insurance Claim",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Data",
+   "label": "Sales Invoice",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_bike",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "plate",
+   "fieldtype": "Data",
+   "label": "Bike Number",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bike",
+   "fieldtype": "Data",
+   "label": "Bike",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "chassis",
+   "fieldtype": "Data",
+   "label": "Chassis No",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_people",
+   "fieldtype": "Section Break",
+   "label": "Customer and Insurance"
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_insurance",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "insurer",
+   "fieldtype": "Data",
+   "label": "Insurance Company",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "claim_no",
+   "fieldtype": "Data",
+   "label": "Claim No",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assessor",
+   "fieldtype": "Data",
+   "label": "Assessor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_money",
+   "fieldtype": "Section Break",
+   "label": "Amounts and Dates"
+  },
+  {
+   "fieldname": "quoted",
+   "fieldtype": "Currency",
+   "label": "Quoted",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "approved",
+   "fieldtype": "Currency",
+   "label": "Approved",
+   "read_only": 1
+  },
+  {
+   "fieldname": "billed",
+   "fieldtype": "Currency",
+   "label": "Final Bill",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_dates",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quoted_on",
+   "fieldtype": "Date",
+   "label": "Quotation Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "checked_on",
+   "fieldtype": "Date",
+   "label": "Assessor Checked On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ready_on",
+   "fieldtype": "Date",
+   "label": "Repair Finished On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "done_on",
+   "fieldtype": "Date",
+   "label": "Handed Over On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_items",
+   "fieldtype": "Section Break",
+   "label": "Items"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Long Text",
+   "label": "Items",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_data",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "uid",
+   "fieldtype": "Data",
+   "label": "UID",
+   "read_only": 1,
+   "unique": 1,
+   "hidden": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "rev",
+   "fieldtype": "Int",
+   "label": "Revision",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "data",
+   "fieldtype": "Long Text",
+   "label": "Data",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "report_hide": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-12-30 05:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Repair Book",
+ "name": "Repair Book Job",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Repair Book User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "search_fields": "plate,customer_name,phone,sales_invoice",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [
+  {
+   "color": "Gray",
+   "title": "Quotation"
+  },
+  {
+   "color": "Orange",
+   "title": "Waiting for the answer"
+  },
+  {
+   "color": "Blue",
+   "title": "In repair"
+  },
+  {
+   "color": "Yellow",
+   "title": "Ready"
+  },
+  {
+   "color": "Green",
+   "title": "Handed over"
+  }
+ ],
+ "title_field": "title",
+ "track_changes": 0
+}
