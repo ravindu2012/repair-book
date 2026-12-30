@@ -162,7 +162,7 @@ def clear() -> None:
         if row.sales_invoice and frappe.db.get_value("Sales Invoice", row.sales_invoice, "docstatus") == 0:
             frappe.delete_doc("Sales Invoice", row.sales_invoice, force=1)
         frappe.delete_doc("Repair Book Job", row.name, force=1)
-    for name in frappe.get_all("Customer", {"mobile_no": ["like", "%555010%"]}, pluck="name"):
+    for name in frappe.get_all("Customer", {"mobile_no": ["like", "%55501%"]}, pluck="name"):
         if not frappe.db.exists("Sales Invoice", {"customer": name}):
             frappe.delete_doc("Customer", name, force=1)
         else:
@@ -450,21 +450,134 @@ def one_warehouse() -> None:
 def sold_often() -> None:
     frappe.set_user("Administrator")
     before = repair.items("", "", {}, "RB-102")[0]["sold"]
-    frappe.get_doc({"doctype": "Sales Invoice", "company": company(), "customer": WALK_IN, "due_date": frappe.utils.nowdate(), "items": [{"item_code": "RB-102", "qty": 1, "rate": 6800}]}).insert().submit()
+    sale = frappe.get_doc({"doctype": "Sales Invoice", "company": company(), "customer": WALK_IN, "due_date": frappe.utils.nowdate(), "items": [{"item_code": "RB-102", "qty": 1, "rate": 6800}]}).insert()
+    sale.submit()
     frappe.set_user(TABLET)
     check(repair.items("", "", {}, "RB-102")[0]["sold"] == before + 1, f"each Item says on how many bills it was: {before + 1}")
+    frappe.set_user("Administrator")
+    sale.cancel()   # or the Item sells more often with every run
+
+
+def make_the_list() -> tuple:
+    """An ERP that keeps the bikes in a form of its own and has more fields on its bills, one of them a must. Also for
+    the browser: try/erp_list.cjs."""
+    frappe.set_user("Administrator")
+    clear()
+    forget_the_list()
+    field = lambda name, label, kind="Data", **more: {"fieldname": name, "label": label, "fieldtype": kind, **more}   # noqa: E731
+    frappe.get_doc({"doctype": "DocType", "name": BIKES, "module": "Selling", "custom": 1, "autoname": "field:reg", "fields": [
+        field("reg", "Registration Number", unique=1), field("owner_is", "Customer", "Link", options="Customer"), field("sold_as", "Make / Model"),
+        field("frame", "Chassis Number"), field("motor", "Engine Number"), field("engine_oil", "Engine Oil Next"), field("disabled", "Disabled", "Check")],
+        "permissions": [{"role": "System Manager", "read": 1, "write": 1, "create": 1}]}).insert()
+    for form, *said in (("Sales Invoice", "trial_type", "Type of Sale", "Select", "\nWorkshop\nParts"), ("Sales Invoice", "trial_bike", "Bike", "Link", BIKES), ("Sales Invoice", "trial_reg", "Bike No", "Data", None),
+                        ("Sales Invoice", "trial_km", "Kilometres", "Data", None), ("Customer", "trial_model", "Bike Model", "Data", None)):
+        frappe.get_doc({"doctype": "Custom Field", "dt": form, "fieldname": said[0], "label": said[1], "fieldtype": said[2], "options": said[3], "reqd": int(said[0] == "trial_km"), "insert_after": "customer_name"}).insert()
+    owner = make_customer("Listed Owner", mobile_no="0715550121", address_line1="No. 5, Beach Road", city="Galle", country=frappe.get_cached_value("Company", company(), "country"))
+    by_number, walker = make_customer("BKL-0002", mobile_no="0715550122"), WALK_IN
+    for reg, customer, model, chassis, off in (("BKL-0001", owner, "HONDA DIO BS6", "ME4JF39CDKT900001", 0), ("SP BKL-0002", by_number, "PULSAR 150", "MD2A11CZ1KC900002", 0), ("BKL-0003", owner, "NAVI", "", 1),
+                                               ("BKL-0004", walker, "KTM DUKE", "", 0)):
+        frappe.get_doc({"doctype": BIKES, "reg": reg, "owner_is": customer, "sold_as": model, "frame": chassis, "motor": "ENG" + reg[-4:], "disabled": off}).insert()
+    more = lambda **row: {"on_form": "Sales Invoice", "what": "Fixed value", **row}   # noqa: E731
+    fields = [more(field="trial_type", value="Workshop"), more(field="trial_bike", what="Bike in the list"), more(field="trial_reg", what="Bike number"),
+              more(field="trial_model", what="Make and model", on_form="Customer")]
+    return owner, by_number, more, fill_in(bike_list=BIKES, extra_fields=fields)
+
+
+def with_a_list_of_bikes() -> None:
+    owner, by_number, more, s = make_the_list()
+    check([s.get("list_" + k) for k in repair.LIST_SAYS] == ["reg", "owner_is", "sold_as", "frame", "motor"], "the fields of the list are found by their names")
+    for bad, why in ((more(field="nothing", value="1"), "no field nothing"), (more(field="customer", value="x"), "itself"), (more(field="trial_type", value="Bus"), "can only be"),
+                     (more(field="trial_reg", what="Bike in the list"), "not a link"), (more(field="trial_reg"), "write the value")):
+        refused(lambda: fill_in(bike_list=BIKES, extra_fields=[bad]), why)
+    refused(lambda: fill_in(bike_list=BIKES, list_model="nothing"), "has no field nothing")
+    refused(lambda: fill_in(bike_list="Stock Settings"), "not a list")
+    # the bike fills itself in
+    frappe.set_user(TABLET)
+    got = repair.known("bkl 0001")
+    check(got == {"plate": "BKL-0001", "brand": "Honda", "model": "DIO BS6", "year": "", "color": "", "chassis": "ME4JF39CDKT900001", "engine": "ENG0001", "from": "list", "when": "", "sure": True,
+                  "customer": {"name": "Listed Owner", "phone": "0715550121", "address": "No. 5, Beach Road, Galle"}}, f"a bike of the list fills the page: {got}")
+    check(repair.known(chassis="ME4JF39CDKT900001") == got and repair.known(chassis="900001")["sure"] is False, "by its chassis number, or the end of it")
+    two = repair.known("BKL-0002")
+    check((two["customer"]["name"], two["customer"]["phone"], two["brand"], two["model"], two["plate"]) == ("", "0715550122", "Bajaj", "PULSAR 150", "BKL-0002"), "a customer named by the bike's number: the name stays open")
+    check(repair.known("BKL-0003") == {} and repair.known("BKL-0004")["customer"]["name"] == "", "not a disabled bike, and a walk-in customer is no owner")
+    check(raises(lambda: frappe.get_doc(BIKES, "BKL-0001").check_permission("read"), frappe.PermissionError), "the tablet's login still cannot open the list itself")
+    # the bill
+    work = [line("a", "Labour", 1000, work="labour")]
+    theirs = {"name": "listed owner", "phone": "", "address": ""}
+    made = bill("pppppp11", job(plate="BKL-0001", chassis="", lines=work, customer=theirs))
+    doc = frappe.get_doc("Sales Invoice", made["name"])
+    got = (doc.customer, doc.trial_type, doc.trial_bike, doc.trial_reg, doc.docstatus)
+    check(got == (owner, "Workshop", "BKL-0001", "BKL-0001", 0), f"the draft goes to the owner in the list, with the fields of this shop: {got}")
+    check(made.get("open") == ["Kilometres"], f"what else this ERP asks for is told: {made}")
+    frappe.set_user(STAFF)
+    refused(lambda: frappe.get_doc("Sales Invoice", made["name"]).submit(), "trial_km", frappe.MandatoryError)
+    ready = lambda uid, **said: (frappe.set_user(TABLET), repair.save(uid, job(chassis="", lines=work, **said)), repair.bill_ready(uid)["customers"])[2]   # noqa: E731
+    check([(c["name"], c["same"]) for c in ready("pppppp12", plate="BKL-0002", customer={"name": "Real Name", "phone": "", "address": ""})] == [(by_number, 1)], "the customer named by the bike's number is the one")
+    check(repair.make_bill("pppppp12")["customer"] == by_number, "and gets the bill")
+    asked = ready("pppppp13", plate="BKL-0001", customer={"name": "New Owner", "phone": "0715550123", "address": ""})
+    check([(c["name"], c["same"], c.get("listed")) for c in asked] == [(owner, 0, 1)], "another name than the list: staff are asked")
+    refused(lambda: repair.make_bill("pppppp13"), "Pick whose bill")
+    new = repair.make_bill("pppppp13", "new")["customer"]
+    check(new != owner and frappe.db.get_value("Customer", new, "trial_model") == "Honda Dio BS-4", "a new customer gets the fields of this shop too")
+    check(repair.make_bill("pppppp13", owner)["customer"] == owner, "or the one of the list, when staff pick it")
+    frappe.set_user(TABLET)
+    doc = frappe.get_doc("Sales Invoice", bill("pppppp14", job(plate="BKL-0009", chassis="", lines=work), "new")["name"])
+    check((doc.trial_bike, doc.trial_reg) == (None, "BKL-0009"), "a bike that is not in the list: only its number stands on the bill")
+    # a default tax of the shop
+    frappe.set_user("Administrator")
+    account = frappe.db.get_value("Account", {"company": company(), "account_type": "Tax", "is_group": 0}) or frappe.db.get_value("Account", {"company": company(), "root_type": "Liability", "is_group": 0})
+    tax = frappe.get_doc({"doctype": "Sales Taxes and Charges Template", "title": "Trial Tax", "company": company(), "is_default": 1,
+                          "taxes": [{"charge_type": "On Net Total", "account_head": account, "description": "Tax", "rate": 10}]}).insert()
+    taxed = bill("pppppp16", job(plate="BKL-0001", chassis="", lines=work, customer=theirs))
+    check((taxed["total"], taxed.get("differs")) == (1000, None), "a default tax is left to the office: the draft has the sum of the paper")
+    frappe.set_user("Administrator")
+    tax.delete()
+    # a field that somebody took away later does not stop the bill
+    frappe.delete_doc("Custom Field", "Sales Invoice-trial_reg")
+    frappe.clear_cache()
+    check(bill("pppppp17", job(plate="BKL-0001", chassis="", lines=work, customer=theirs))["docstatus"] == 0, "a field that is gone is left out")
+
+
+def non_genuine() -> None:
+    frappe.set_user("Administrator")
+    make("Item Group", "NON GENUINE", item_group_name="NON GENUINE", parent_item_group="All Item Groups")
+    was = frappe.db.get_value("Item", "RB-102", "item_group")
+    frappe.db.set_value("Item", "RB-102", "item_group", "NON GENUINE")
+    makes = {code: repair.items("", "", {}, code)[0]["make"] for code in ("RB-100", "RB-102")}
+    frappe.db.set_value("Item", "RB-102", "item_group", was)
+    check(makes == {"RB-100": "Original", "RB-102": "After market"}, f"the group Non Genuine is not genuine: {makes}")
+
+
+BIKES = "Trial Bike List"
+
+
+def make_customer(name: str, **more) -> str:
+    return frappe.db.get_value("Customer", {"customer_name": name}) or frappe.get_doc({"doctype": "Customer", "customer_name": name, "customer_type": "Individual", **more}).insert().name
+
+
+def forget_the_list() -> None:
+    """The form, its fields on the bills and what the settings say of them."""
+    fill_in(bike_list=None, extra_fields=[])
+    for name in frappe.get_all("Custom Field", {"fieldname": ["like", "trial_%"]}, pluck="name"):
+        frappe.delete_doc("Custom Field", name)
+    frappe.delete_doc("DocType", BIKES, force=True, ignore_missing=True)
+    frappe.db.delete("Sales Taxes and Charges Template", {"title": "Trial Tax"})
+    frappe.db.sql_ddl(f"drop table if exists `tab{BIKES}`")   # Frappe keeps it when a form is deleted
+    frappe.db.commit()
+    frappe.clear_cache()
 
 
 def run() -> None:
     RESULTS.clear()
     ground()
     try:
-        for part in (settings_page, who_may, jobs_of_two_tablets, photos, handwriting, items_of_a_part, known_bike, the_bill, whose_bill, another_customer, the_assessors_price, one_warehouse, sold_often):
+        for part in (settings_page, who_may, jobs_of_two_tablets, photos, handwriting, items_of_a_part, known_bike, the_bill, whose_bill, another_customer, the_assessors_price, one_warehouse, sold_often, non_genuine, with_a_list_of_bikes):
             print(f"\n{part.__name__}")
             part()
     finally:
         frappe.set_user("Administrator")
         clear()
+        forget_the_list()
     bad = [t for ok, t in RESULTS if not ok]
     print(f"\n{len(RESULTS) - len(bad)} of {len(RESULTS)} OK")
     if bad:

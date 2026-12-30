@@ -177,6 +177,31 @@ class KnownBike(unittest.TestCase):
         got = book.known_bike([{"from": "list", **self.USED}, {"from": "sale", "engine": "JF39E1", "model": "DIO DLX", "color": "Red"}], "SP BHZ-4410")
         self.assertEqual((got["model"], got["engine"], got["color"], got["plate"], got["sure"]), ("Dio 110 DX", "JF39E1", "Red", "BHZ-4410", True))
 
+    def test_the_owner_that_a_list_names(self):
+        owner = {"name": "Owner", "phone": "0715550101", "address": ""}
+        listed = {"from": "list", "plate": "BHZ-4410", "model": "DIO", "customer": owner}
+        got = book.known_bike([listed], "BHZ4410")
+        self.assertEqual((got["customer"], got["from"], got["when"], got["sure"]), (owner, "list", "", True))
+        came = {"from": "job", "when": "2026-05-01", "plate": "BHZ-4410", "customer": {"name": "Next", "phone": "", "address": ""}}
+        self.assertEqual(book.known_bike([came, listed])["customer"]["name"], "Next", "who came with it last is asked first")
+        self.assertEqual(book.known_bike([{**listed, "customer": {}}])["customer"]["name"], "")
+
+    def test_make_and_model(self):
+        for said, both in (("HONDA DIO BS6", ("Honda", "DIO BS6")), ("Honda - Dio 110", ("Honda", "Dio 110")), ("tvs/ntorq", ("TVS", "ntorq")), ("PULSAR 150", ("Bajaj", "PULSAR 150")),
+                           ("Dio", ("Honda", "Dio")), ("HONDA", ("Honda", "")), ("KTM DUKE 200", ("", "KTM DUKE 200")), ("", ("", "")), (None, ("", ""))):
+            self.assertEqual(book.make_and_model(said), both)
+
+    def test_same_name(self):
+        self.assertTrue(book.same_name("Mr. K. Perera", "MR K PERERA"))
+        self.assertTrue(book.same_name("සුනිල් පෙරේරා", "සුනිල්  පෙරේරා"))
+        self.assertFalse(book.same_name("K. Perera", "K. Silva"))
+        self.assertFalse(book.same_name("", "") or book.same_name("123", "456"), "no letters is no name")
+
+    def test_non_genuine_is_not_genuine(self):
+        for group, is_it in (("Honda Genuine", True), ("GENUINE PARTS", True), ("NON GENUINE", False), ("Non-Genuine Honda", False), ("Not genuine", False), ("Magnum", False)):
+            self.assertIs(book.is_genuine(group, "Genuine"), is_it, group)
+        self.assertFalse(book.is_genuine("Honda Genuine", ""))
+
     def test_two_numbers_that_do_not_go_together_are_not_sure(self):
         seen = [{"from": "list", **self.USED}]
         for plate, chassis, sure in (("BHZ-4410", "", True), ("BHZ-4410", "ME4JF39RMKW000001", True), ("BHZ-4410", "W000001", True), ("", "ME4JF39RMKW000001", True),

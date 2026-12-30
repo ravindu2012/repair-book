@@ -25,6 +25,8 @@ DONE_KEPT = 300                   # finished jobs the page holds; the older ones
 ROWS_READ = 400                   # Items read for one part before they are ranked
 PHOTO_BYTES, PHOTO_SIDE = 15_000_000, 1600
 SALES_DAYS = 730                  # how far back the bills are read for "sells often"
+LIST_SAYS = ("plate", "customer", "model", "chassis", "engine")   # what a list of bikes can tell: list_plate, ... in the settings
+SAYS = {"Bike number": ("plate",), "Make and model": ("brand", "model"), "Chassis number": ("chassis",), "Engine number": ("engine",)}
 
 
 def settings():
@@ -306,15 +308,17 @@ def _genuine_groups() -> set[str]:
     """The Item Groups with the word for the maker's own parts in their name, and every group under them."""
     word = str(settings().genuine_word or "").strip()
     found = frappe.get_all("Item Group", filters={"name": ["like", f"%{word}%"]}, pluck="name", limit_page_length=50) if word else []
-    return set().union(*map(_under, found))
+    opposite = [group for group in found if not book.is_genuine(group, word)]   # "Non Genuine"
+    return set().union(*map(_under, set(found) - set(opposite))) - set().union(*map(_under, opposite))
 
 
 # ---------------------------------------------------------------- a bike we know already
 
 @frappe.whitelist(methods=["POST"])
 def known(plate: str = "", chassis: str = "", uid: str = "") -> dict:
-    """The bike and its owner from an earlier job, by the bike's number or its chassis number. The last characters of a
-    chassis number do when only one bike ends so; staff then say it is the one (`sure` is false)."""
+    """The bike and its owner from an earlier job or from the ERP's own list of bikes, by the bike's number or its
+    chassis number. The last characters of a chassis number do when only one bike ends so; staff then say it is the one
+    (`sure` is false)."""
     _check()
     plate, chassis = book.plate_key(plate), book.chassis_key(chassis)
     uid, sure = str(uid or ""), True
@@ -325,11 +329,12 @@ def known(plate: str = "", chassis: str = "", uid: str = "") -> dict:
         rows, sure = _bikes(set(), set(), uid, ending=chassis), False
         if len({r.chassis for r in rows}) != 1:
             return {}
-    # an earlier job may know the same bike only by its other number
+    # an earlier job, or the list, may know the same bike only by its other number
     rows = _bikes({r.plate for r in rows}, {r.chassis for r in rows}, uid)
     # and one with a wrong number in it does not get in the way of those that have what staff typed
     rows = [r for r in rows if (not plate or r.plate in ("", plate)) and (not chassis or not r.chassis or r.chassis.endswith(chassis))] or rows
-    return book.known_bike([_job_bike(r.name) for r in rows[:3]], plate, chassis, sure)
+    jobs, listed = ([r.name for r in rows if r.at == at] for at in ("job", "list"))
+    return book.known_bike([*map(_job_bike, jobs[:3]), *map(_list_bike, listed[:2])], plate, chassis, sure)
 
 
 _KEY = "regexp_replace(upper(ifnull(`{0}`, '')), '[^A-Z0-9]', '')"
@@ -337,17 +342,70 @@ _CHASSIS_KEY = f"replace(replace(replace({_KEY}, 'O', '0'), 'I', '1'), 'Q', '0')
 
 
 def _bikes(plates: set, chassis: set, uid: str, ending: str = "") -> list[dict]:
-    """The earlier jobs of a bike with one of these numbers, the newest first."""
+    """Where a bike with one of these numbers stands: the earlier jobs, the newest first, then the ERP's own list."""
     said = [prefix + p for p in plates if len(p) >= book.LEAST_PLATE for prefix in ("", *book.PROVINCES)]
     whole = [c for c in chassis if len(c) >= book.LEAST_CHASSIS]
     if not (said or whole or ending):
         return []
-    number, frame = _KEY.format("plate"), _CHASSIS_KEY.format("chassis")
-    rows = frappe.db.sql(f"""select name, {number} as plate, {frame} as chassis from `tab{JOB}` where name != %(uid)s
-        and ({number} in %(plates)s or {frame} in %(chassis)s or (%(ending)s != '' and right({frame}, %(long)s) = %(ending)s))
-        order by creation desc limit 20""", {"uid": uid, "plates": said or ["-"], "chassis": whole or ["-"], "ending": ending,
-                                             "long": len(ending)}, as_dict=True)
-    return [frappe._dict(r, plate=book.plate_key(r.plate)) for r in rows if r.plate or r.chassis]
+    places, found = [("job", JOB, "plate", "chassis", "name != %(uid)s")], []
+    if fields := _bike_list():
+        places.append(("list", settings().bike_list, fields["plate"], fields.get("chassis"), fields["only"]))
+    for at, doctype, plate, chassis_field, only in places:
+        number, frame = _KEY.format(plate), _CHASSIS_KEY.format(chassis_field) if chassis_field else "''"
+        rows = frappe.db.sql(f"""select name, {number} as plate, {frame} as chassis from `tab{doctype}` where {only}
+            and ({number} in %(plates)s or {frame} in %(chassis)s or (%(ending)s != '' and right({frame}, %(long)s) = %(ending)s))
+            order by creation desc limit 20""", {"uid": uid, "plates": said or ["-"], "chassis": whole or ["-"], "ending": ending,
+                                                 "long": len(ending)}, as_dict=True)
+        found += [frappe._dict(r, at=at, plate=book.plate_key(r.plate)) for r in rows if r.plate or r.chassis]
+    return found
+
+
+def _bike_list() -> dict:
+    """The ERP's own list of bikes, when the settings name one: which of its fields says what, and which rows count."""
+    s = settings()
+    if not s.bike_list or not frappe.db.exists("DocType", s.bike_list):
+        return {}
+    meta = frappe.get_meta(s.bike_list)
+    fields = {what: field for what in LIST_SAYS if (field := s.get(f"list_{what}")) and (field == "name" or meta.has_field(field))}
+    return {**fields, "only": "disabled = 0" if meta.has_field("disabled") else "1 = 1"} if fields.get("plate") else {}
+
+
+def _list_bike(name: str) -> dict:
+    row = _listed(name)
+    brand, model = book.make_and_model(row.get("model"))
+    return {"plate": row.get("plate"), "brand": brand, "model": model, "chassis": row.get("chassis"), "engine": row.get("engine"),
+            "customer": _list_owner(row), "from": "list"}
+
+
+def _listed(name: str) -> dict:
+    """One bike of the ERP's list in the words of the book."""
+    fields = {what: field for what, field in _bike_list().items() if what in LIST_SAYS}
+    row = frappe.db.get_value(settings().bike_list, name, list(set(fields.values())), as_dict=True) or {}
+    return {"name": name, **{what: book.text(row.get(field)) or "" for what, field in fields.items()}}
+
+
+def _list_owner(row: dict) -> dict:
+    """The customer of a bike in the list. Where customers are named by the number of their bike, that is no name for a
+    quotation, so staff type it."""
+    owner = frappe.db.get_value("Customer", row.get("customer"), ["name", "customer_name", "mobile_no", "primary_address"], as_dict=True) if row.get("customer") else None
+    if not owner or owner.name == settings().walk_in_customer:
+        return {}
+    phone = owner.mobile_no or frappe.db.sql("""select p.phone from `tabContact Phone` p join `tabDynamic Link` l on l.parent = p.parent
+        and l.parenttype = 'Contact' and l.link_doctype = 'Customer' and l.link_name = %s order by p.is_primary_mobile_no desc, p.idx limit 1""", owner.name)
+    country = frappe.get_cached_value("Company", settings().company, "country")
+    address = [book.text(frappe.utils.strip_html(piece)) for piece in re.split(r"<br\s*/?>|\n", owner.primary_address or "")]
+    return {"name": "" if book.plate_key(owner.customer_name) == book.plate_key(row.get("plate")) else book.text(owner.customer_name) or "",
+            "phone": book.text(phone if isinstance(phone, str) else phone[0][0] if phone else "") or "",
+            "address": ", ".join(piece for piece in address if piece and piece != country)}
+
+
+def _in_list(data: dict) -> dict:
+    """The bike of a job in the ERP's list, by its number or else by its whole chassis number."""
+    for plates, chassis in (({book.plate_key(data.get("plate"))}, set()), (set(), {book.chassis_key(data.get("chassis"))})):
+        for r in _bikes(plates, chassis, ""):
+            if r.at == "list":
+                return _listed(r.name)
+    return {}
 
 
 def _job_bike(name: str) -> dict:
@@ -391,6 +449,21 @@ def _customers_with(phone: str) -> list[dict]:
                           fields=["name", "customer_name"], limit_page_length=5)
 
 
+def _bill_customers(data: dict) -> list[dict]:
+    """Who the bill can go to: the customers with the mobile number of the job (`phone`) and the one whom the ERP's list
+    of bikes has for this bike (`listed`). `same`: it is surely this one."""
+    found = {c.name: {**c, "phone": 1} for c in _customers_with(data["customer"].get("phone"))}
+    bike = _in_list(data)
+    owner = frappe.db.get_value("Customer", {"name": bike["customer"], "disabled": 0, "is_internal_customer": 0}, ["name", "customer_name"],
+                                as_dict=True) if bike.get("customer") else None
+    if owner and owner.name != settings().walk_in_customer:
+        found.setdefault(owner.name, {**owner})["listed"] = 1
+    for c in found.values():
+        by_the_bike = c.get("listed") and (c.get("phone") or book.plate_key(c["customer_name"]) == book.plate_key(bike["plate"]))
+        c["same"] = cint(bool(by_the_bike) or book.same_name(c["customer_name"], data["customer"].get("name")))
+    return list(found.values())
+
+
 def _job(uid: str, lock: bool = False):
     row = frappe.db.get_value(JOB, _uid(uid), ["name", "rev", "sales_invoice", "title", "data"], as_dict=True, for_update=lock)
     if not row:
@@ -403,7 +476,7 @@ def bill_ready(uid: str) -> dict:
     """Before the bill: which customer it goes to and which parts have no Item yet."""
     _check()
     row, data = _job(uid)
-    return {"bill": _bill(row.sales_invoice), "customers": _customers_with(data["customer"].get("phone")),
+    return {"bill": _bill(row.sales_invoice), "customers": _bill_customers(data),
             "mobile": book.mobile(data["customer"].get("phone")), "missing": book.without_item(data),
             "total": book.bill_total(data), "walkIn": settings().walk_in_customer or ""}
 
@@ -463,7 +536,9 @@ def make_bill(uid: str, customer: str = "") -> dict:
         doc.update({field: value for field, value in own.items() if value})
         for r in rows:
             doc.append("items", {**r, "price_list_rate": r["rate"], "cost_center": center, "warehouse": places.get(r["item_code"]) or places[""]})
+        doc.update(_extra_fields("Sales Invoice", data))
         doc.flags.ignore_permissions = True
+        doc.flags.ignore_mandatory = True   # what this ERP asks for more, the office fills in before it submits
         doc.save()
         if not held:
             _made_by(doc, user)
@@ -474,6 +549,8 @@ def make_bill(uid: str, customer: str = "") -> dict:
     ours = book.bill_total(data)
     if abs(bill["total"] - ours) > 0.99:
         bill["differs"] = ours
+    if open_fields := [df.label or df.fieldname for df in doc.meta.get("fields", {"reqd": 1}) if doc.get(df.fieldname) in (None, "", [])]:
+        bill["open"] = open_fields
     return bill
 
 
@@ -493,18 +570,19 @@ def _places(codes: list[str]) -> dict[str, str]:
 
 
 def _party(data: dict, picked: str, user: str) -> str:
-    """The customer of the bill: the one staff picked of those with this mobile number, the only one with it, or a new
-    one. Without a mobile number it goes to the walk-in customer, and the name stands in the remarks."""
+    """The customer of the bill: the one staff picked of those with this mobile number or this bike, the only one there
+    is, or a new one. Without a mobile number it goes to the walk-in customer, and the name stands in the remarks."""
     name, phone = book.text(data["customer"].get("name")), data["customer"].get("phone")
-    found = [c.name for c in _customers_with(phone)]
+    found = _bill_customers(data)
     if picked and picked != "new":
-        if picked not in found:
-            frappe.throw("This customer does not have the mobile number of the job.", title="Repair book")
+        if picked not in [c["name"] for c in found]:
+            frappe.throw("This customer does not have the mobile number of the job, nor its bike.", title="Repair book")
         return picked
-    if len(found) == 1 and picked != "new":
-        return found[0]
+    if len(found) == 1 and picked != "new" and (found[0].get("phone") or found[0]["same"]):
+        return found[0]["name"]
     if found and picked != "new":
-        frappe.throw("Two customers have this mobile number. Pick one.", title="Repair book")
+        frappe.throw("Two customers fit this bill. Pick one." if len(found) > 1 else
+                     f"In the ERP this bike belongs to {found[0]['customer_name']}. Pick whose bill it is.", title="Repair book")
     if not name:
         frappe.throw("Write the customer's name first.", title="Repair book")
     if not book.mobile(phone):
@@ -518,10 +596,26 @@ def _party(data: dict, picked: str, user: str) -> str:
     if address := book.text(data["customer"].get("address")):
         country = frappe.get_cached_value("Company", settings().company, "country")
         doc.update({"address_line1": address, "city": address.split(",")[-1].strip()[:60] or address[:60], "country": country})
+    doc.update(_extra_fields("Customer", data))
     doc.flags.ignore_permissions = True
     doc.insert()
     _made_by(doc, user)
     return doc.name
+
+
+def _extra_fields(doctype: str, data: dict) -> dict:
+    """What this shop wants in more fields of its bills or new customers, from the table in the settings."""
+    out, meta = {}, frappe.get_meta(doctype)
+    for row in settings().extra_fields or []:
+        if row.on_form != doctype or not meta.has_field(row.field):
+            continue
+        if row.what == "Bike in the list":
+            out[row.field] = _in_list(data).get("name")
+        elif row.what == "Fixed value":
+            out[row.field] = row.value
+        elif value := book.text(" ".join(str(data.get(k) or "") for k in SAYS[row.what])):
+            out[row.field] = value
+    return out
 
 
 def _first(doctype: str, *names: str) -> str | None:

@@ -13,6 +13,16 @@
   "labour_item",
   "outside_item",
   "walk_in_customer",
+  "list_section",
+  "bike_list",
+  "list_plate",
+  "list_customer",
+  "list_column",
+  "list_model",
+  "list_chassis",
+  "list_engine",
+  "extra_section",
+  "extra_fields",
   "parts_section",
   "bike_group",
   "parts_column",
@@ -98,6 +108,65 @@
    "description": "For a bill without a mobile number. Empty: the tablet asks for the number."
   },
   {
+   "fieldname": "list_section",
+   "fieldtype": "Section Break",
+   "label": "List of Bikes in this ERP",
+   "description": "When this ERP already keeps the bikes of its customers in a list, the tablet fills in the bike and its owner from there. Leave it empty when there is none."
+  },
+  {
+   "fieldname": "bike_list",
+   "fieldtype": "Link",
+   "label": "List of Bikes",
+   "options": "DocType",
+   "description": "The form that has one record for each bike, for example Vehicle. The fields below are found by their names when you save."
+  },
+  {
+   "fieldname": "list_plate",
+   "fieldtype": "Autocomplete",
+   "label": "Its Field for the Bike Number",
+   "depends_on": "bike_list"
+  },
+  {
+   "fieldname": "list_customer",
+   "fieldtype": "Autocomplete",
+   "label": "Its Field for the Customer",
+   "depends_on": "bike_list"
+  },
+  {
+   "fieldname": "list_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "list_model",
+   "fieldtype": "Autocomplete",
+   "label": "Its Field for the Model",
+   "depends_on": "bike_list"
+  },
+  {
+   "fieldname": "list_chassis",
+   "fieldtype": "Autocomplete",
+   "label": "Its Field for the Chassis Number",
+   "depends_on": "bike_list"
+  },
+  {
+   "fieldname": "list_engine",
+   "fieldtype": "Autocomplete",
+   "label": "Its Field for the Engine Number",
+   "depends_on": "bike_list"
+  },
+  {
+   "fieldname": "extra_section",
+   "fieldtype": "Section Break",
+   "label": "More Fields of the Bill",
+   "description": "Fields that this ERP added to the Sales Invoice or the Customer, and what the repair book writes into them."
+  },
+  {
+   "fieldname": "extra_fields",
+   "fieldtype": "Table",
+   "label": "More Fields",
+   "options": "Repair Book Extra Field"
+  },
+  {
    "fieldname": "parts_section",
    "fieldtype": "Section Break",
    "label": "Parts"
@@ -118,7 +187,7 @@
    "fieldtype": "Data",
    "label": "Word for Genuine Parts",
    "default": "Genuine",
-   "description": "Parts whose Item Group has this word in its name are shown as Original, the others as After market."
+   "description": "Parts whose Item Group has this word in its name are shown as Original, the others as After market. A group called Non Genuine is not taken for one."
   },
   {
    "fieldname": "usual_brand",
@@ -225,7 +294,7 @@
  "grid_page_length": 50,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-30 05:20:00.000000",
+ "modified": "2026-12-30 08:00:00.000000",
  "modified_by": "Administrator",
  "module": "Repair Book",
  "name": "Repair Book Settings",

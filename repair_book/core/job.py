@@ -23,7 +23,7 @@ SIDE = {"L": "LH", "R": "RH"}
 
 @cache
 def words() -> dict:
-    """{"parts": {name: {find, side, c, work, was}}, "prompt": {"scooter": text, "bike": text}}"""
+    """{"parts": {name: {find, side, c, work, was}}, "prompt": {"scooter": text, "bike": text}, "brands": {make: [model]}}"""
     return json.loads(Path(__file__).with_name("words.json").read_text(encoding="utf-8"))
 
 
@@ -202,6 +202,12 @@ def bs_version(bike: dict) -> str:
     return "3" if re.search(r"(?:TWO|SINGLE) TONE", model) or 2012 <= year <= 2016 else ""
 
 
+def is_genuine(group, word) -> bool:
+    """'Honda Genuine' has the word for the maker's own parts. 'Non Genuine' has it too and says the opposite."""
+    said = re.escape(str(word or "").strip())
+    return bool(said) and bool(re.search(said, str(group), re.I)) and not re.search(rf"\b(?:non|not|un)[\s_.-]*{said}", str(group), re.I)
+
+
 def side_of(name: str) -> str:
     left, right = bool(_LEFT.search(name)), bool(_RIGHT.search(name))
     return "" if left == right else "L" if left else "R"
@@ -220,7 +226,7 @@ def score(item: dict, wanted: list, job: dict, side: str = "") -> float | None:
     elif any(re.search(rf"\b{re.escape(m)}", name) for m in MODELS):
         points -= 45
     group = str(item.get("item_group") or "").upper().replace("HERO HONDA", "HONDA")
-    if "GENUINE" in group:
+    if is_genuine(group, "genuine"):
         points += 3   # of two that fit the same, the maker's own part first
     makes = [m for m in _MAKES if m in group]
     if makes and str(job.get("brand") or "").upper() not in ("", *makes):
@@ -332,10 +338,29 @@ def chassis_year(value) -> str:
     return str(2010 + at) if at >= 0 else ""
 
 
+def make_and_model(value) -> tuple[str, str]:
+    """'HONDA DIO BS6' -> ('Honda', 'DIO BS6'): a list of bikes often has both in one field. A model alone tells the
+    make when only one make has such a model."""
+    said = text(value, 60) or ""
+    brands = {brand: models for brand, models in words()["brands"].items() if models}
+    for brand in brands:
+        if rest := re.fullmatch(rf"{brand}\b[\s:/,-]*(.*)", said, re.I):
+            return brand, rest[1]
+    makes = {brand for brand, models in brands.items() for m in models if re.search(rf"\b{re.escape(m.split()[0])}\b", said, re.I)}
+    return (makes.pop() if len(makes) == 1 else ""), said
+
+
+def same_name(one, other) -> bool:
+    """'Mr. K. Perera' and 'MR K PERERA' are one name: only the letters count, Sinhala ones too."""
+    one, other = (re.sub(r"[^A-Z\u0D80-\u0DFF]", "", str(v or "").upper()) for v in (one, other))
+    return bool(one) and one == other
+
+
 def known_bike(seen: list[dict], plate: str = "", chassis: str = "", sure: bool = True) -> dict:
     """One answer from what each place knows of a bike, the place trusted most first. Each has the bike's details, where
     it is `from`, the day it was sold or here (`when`) with the customer of that day, and the day we `bought` it. Its
-    owner is the customer of the last such day: nobody, when we bought the bike after it."""
+    owner is the customer of the last such day: nobody, when we bought the bike after it. Without such a day it is the
+    customer that a list of bikes names."""
     if not seen:
         return {}
     out = {k: next((str(place[k]) for place in seen if place.get(k)), "") for k in BIKE}
@@ -343,11 +368,13 @@ def known_bike(seen: list[dict], plate: str = "", chassis: str = "", sure: bool 
     days = [place for place in seen if place.get("when")]
     last = max(days, key=lambda place: place["when"], default=None)
     if last and max((place.get("bought") or "" for place in seen)) > last["when"]:
-        last = None
+        last, owner = None, {}
+    else:
+        owner = last["customer"] if last else next((place["customer"] for place in seen if any((place.get("customer") or {}).values())), {})
     said = last or next((place for place in seen if not place.get("when")), {**seen[0], "from": "list"})
     other = (plate and out["plate"] and plate_key(out["plate"]) != plate_key(plate)) or (
         chassis and out["chassis"] and not chassis_key(out["chassis"]).endswith(chassis_key(chassis)))
-    return {**out, "plate": plate_said(out["plate"]), "customer": {**nobody, **(last["customer"] if last else {})},
+    return {**out, "plate": plate_said(out["plate"]), "customer": {**nobody, **owner},
             "from": said["from"], "when": last["when"] if last else "", "sure": bool(sure and not other)}
 
 
