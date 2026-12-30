@@ -1,0 +1,21 @@
+{
+ "name": "Repair book",
+ "short_name": "Repair book",
+ "start_url": "/repair-book",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#ececea",
+ "theme_color": "#17171a",
+ "icons": [
+  {
+   "src": "/assets/repair_book/images/repair-book-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/repair_book/images/repair-book-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
