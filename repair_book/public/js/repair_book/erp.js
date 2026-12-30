@@ -100,7 +100,7 @@ export async function openErp(cfg, hooks) {
 
   const picture = (id, blob) => { const f = new FormData(); f.append('uid', id); f.append('photo', blob, 'photo.jpg'); return f; };
   return {
-    home: 'erp', put, canPhoto: true, canRead: !!cfg.canRead, canSave: false,
+    home: 'erp', put, canPhoto: true, pen: !!cfg.pen, canRead: !!cfg.canRead, canSave: false,
     remove: async (id) => {
       const unsent = out[id];
       delete out[id]; keep();

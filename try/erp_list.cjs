@@ -25,6 +25,7 @@ const ok = (is, what) => { n++; assert(is, 'FAILED: ' + what); console.log('ok  
   const fresh = async (plate) => { await p.goto(SITE + '/repair-book'); await p.click('header [data-a=add]'); await p.fill('#f-plate', plate); await p.locator('#f-plate').blur(); await p.waitForSelector('.known', { timeout: 8000 }); };
   await fresh('bkl 0001'); await p.screenshot({ path: OUT + '/list-2-known.png' });
   ok(/bike list of the ERP/.test(await p.innerText('.known')) && await p.inputValue('#f-customer-name') === 'Listed Owner' && /DIO BS6/.test(await p.inputValue('#f-model')), 'the number of a bike in the list fills in the bike and its owner');
+  await p.click('.form [data-a=step]'); await p.waitForSelector('#pad'); ok(await p.locator('[data-a=finger]').count() === 1 && /with the pen/.test(await p.innerText('.book')), 'with the pen switched on, its lines are there');
   const uid = 'list' + Date.now().toString(36);   // a job whose repair is finished, for somebody else than the owner in the list
   await p.evaluate((id) => fetch('/api/method/repair_book.api.save', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Frappe-CSRF-Token': REPAIR_BOOK.csrf }, body: JSON.stringify({ uid: id, rev: 0, data: {
     status: 'ready', plate: 'BKL-0001', brand: 'Honda', model: 'DIO BS6', customer: { name: 'Somebody Else ' + id, phone: '0715550129' }, lines: [{ id: 'a', name: 'Labour charges', work: 'labour', qty: 1, price: 900, done: true }] } }) }), uid);

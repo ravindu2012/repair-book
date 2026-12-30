@@ -256,7 +256,7 @@
    "fieldname": "pen_section",
    "fieldtype": "Section Break",
    "label": "Handwriting",
-   "description": "With a Claude API key of this shop, what is written with the pen becomes the list of parts. Only the picture of the writing and the model of the bike go to Claude."
+   "description": "With a Claude API key of this shop, what is written with the pen becomes the list of parts. Only the picture of the writing and the model of the bike go to Claude. When this is off, the tablet has no lines for the pen: staff tap the parts or type them."
   },
   {
    "fieldname": "read_handwriting",
@@ -294,7 +294,7 @@
  "grid_page_length": 50,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-30 09:00:00.000000",
+ "modified": "2026-12-30 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Repair Book",
  "name": "Repair Book Settings",

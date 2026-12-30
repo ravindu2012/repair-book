@@ -56,7 +56,7 @@ def start() -> dict:
     said = {key: book.text(s.get(field), 200) or "" for key, field in (
         ("name", "shop_name"), ("line", "shop_line"), ("dealer", "dealer_line"), ("address", "address"), ("phones", "phones"),
         ("mail", "email"), ("tin", "tin"))}
-    return {"user": frappe.session.user, "csrf": frappe.sessions.get_csrf_token(), "canRead": reader.ready(),
+    return {"user": frappe.session.user, "csrf": frappe.sessions.get_csrf_token(), "pen": cint(s.read_handwriting), "canRead": reader.ready(),
             "shop": said, "logo": s.logo or "", "brand": s.usual_brand or "Honda"}
 
 

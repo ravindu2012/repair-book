@@ -5,7 +5,7 @@ A book for accident and insurance repairs of motorbikes, for a tablet in the wor
 What staff do at **`/repair-book`** (Sinhala or English, finger, pen or keyboard):
 
 1. Details of the bike and the owner. A bike that was here before fills itself in.
-2. Damage: tap the parts, or write with the pen. The parts of the ERP come with price and stock, those that sell often first.
+2. Damage: tap the parts, type them, or write with the pen when that is on. The parts of the ERP come with price and stock, those that sell often first.
 3. Quotation as a PDF for the insurance company (or an estimate for the customer).
 4. What the assessor passed, then the repair as a list to tick, with photos.
 5. The final bill: a **draft** Sales Invoice in ERPNext. Somebody of the office looks at it and submits it. The app never submits, and never changes a submitted bill.
@@ -29,7 +29,7 @@ Until these are filled in, the page only says that it is not ready.
 - Taxes: the draft has the sum of the paper. A default tax template is not put on by itself; the office adds it to the draft when the shop's bills have one.
 - **Head of the Papers**: shop name, address, phones, logo. Empty lines are not printed.
 - Item Group of Whole Bikes, so that bikes are not offered as parts. The word by which the Item Groups of genuine parts are known.
-- **Handwriting** (may stay off): with a Claude API key of the shop, what is written with the pen becomes the list of parts. Only the picture of the writing and the model of the bike go to Claude. There is a limit of pictures in a day. When it is off, the writing stays as a picture beside each line and staff tap the part.
+- **Handwriting** (may stay off): with a Claude API key of the shop, what is written with the pen becomes the list of parts. Only the picture of the writing and the model of the bike go to Claude. There is a limit of pictures in a day. When it is off, the page has no lines for the pen: staff tap the parts or type them. When it is on without a key, the writing stays as a picture beside each line and staff tap the part.
 
 Then give the role *Repair Book User* to those who use the book. It opens no desk by itself: a tablet can have its own login with only this role.
 

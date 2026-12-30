@@ -26,7 +26,7 @@ const ok = (is, what) => { n++; assert(is, 'FAILED: ' + what); console.log('ok  
   await A.p.fill('#f-plate', plate); await A.tap('[data-a=model][data-v="Dio BS-4"]'); await A.tap('[data-a=colour][data-v="Red"]');
   await A.p.fill('#f-customer-name', 'Flow Rider'); await A.p.fill('#f-customer-phone', '071 555 01' + String(Date.now()).slice(-2));
   await A.p.selectOption('#f-company', { index: 2 }); await A.p.waitForTimeout(700);
-  await A.tap('.form [data-a=step]'); await A.p.waitForSelector('#pad');
+  await A.tap('.form [data-a=step]'); await A.p.waitForSelector('.book');
   await A.tap('.zones [data-v=usual]'); await A.tap('.chips [data-v="Headlight cowling"]');
   await A.p.locator('.row [data-a=price]').first().click(); await A.p.waitForSelector('.key.shop #k-items button');
   await A.p.waitForTimeout(200); await A.shot('1-items');
@@ -46,8 +46,8 @@ const ok = (is, what) => { n++; assert(is, 'FAILED: ' + what); console.log('ok  
   await A.ctx.setOffline(true);
   await A.tap('.zones [data-v=work]'); await A.tap('.chips [data-v="Labour charges"]'); await A.p.waitForSelector('#state span', { timeout: 15000 });
   await A.shot('3-offline'); ok(true, 'without internet it says so and work goes on');
-  if (!(await B.p.locator('#pad').count())) await B.p.locator('.tabs [data-v=damage], [data-a=step]').first().click();
-  await B.p.waitForSelector('#pad'); await B.tap('.zones [data-v=usual]'); await B.p.locator('.chips [data-v]').nth(3).click(); await B.p.waitForTimeout(900);
+  if (!(await B.p.locator('.book').count())) await B.p.locator('.tabs [data-v=damage], [data-a=step]').first().click();
+  await B.p.waitForSelector('.book'); await B.tap('.zones [data-v=usual]'); await B.p.locator('.chips [data-v]').nth(3).click(); await B.p.waitForTimeout(900);
   await A.ctx.setOffline(false); await A.p.waitForFunction(() => !document.querySelector('#state span') && document.querySelectorAll('.row').length === 3, null, { timeout: 15000 });
   ok(true, 'back on the internet: the work of both tablets is there');
   await B.p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await B.p.waitForFunction(() => document.querySelectorAll('.row').length === 3, null, { timeout: 20000 });
@@ -123,6 +123,12 @@ const ok = (is, what) => { n++; assert(is, 'FAILED: ' + what); console.log('ok  
   await A.tap('[data-a=board]'); await A.p.waitForSelector('.board'); await A.tap('header [data-a=add]'); await A.p.fill('#f-plate', plate.replace('-', ' ').toLowerCase()); await A.p.locator('#f-plate').blur();
   await A.p.waitForSelector('.known', { timeout: 8000 }); await A.shot('12-known-bike');
   ok(await A.p.inputValue('#f-customer-name') === 'Flow Rider' && /here before/.test(await A.p.innerText('.known')), 'the bike comes again: name and number fill in by themselves');
+  // the pen is off in the settings: tapping and typing only
+  await A.tap('.form [data-a=step]'); await A.p.waitForSelector('button.pad'); await A.p.waitForTimeout(300); await A.shot('13-typing');
+  ok(!(await A.p.locator('#pad, [data-a=finger]').count()) && !/pen|finger/i.test(await A.p.innerText('.book')), 'no lines for the pen and no word of it');
+  await A.p.locator('button.pad').click({ position: { x: 300, y: 90 } }); ok(await A.p.evaluate(() => document.activeElement.id) === 'e-name', 'a tap on the empty lines opens the keyboard');
+  await A.p.fill('#e-name', 'Rear carrier rack'); await A.p.fill('#e-price', '2500'); await A.p.press('#e-price', 'Enter'); await A.p.waitForSelector('.row');
+  ok(/Rear carrier rack[\s\S]*2,500/.test(await A.p.innerText('.row')), 'what was typed is a line with its price');
   for (const [name, t] of [['A', A], ['B', B]]) ok(await t.p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `nothing runs off the screen of ${name}`);
   ok(!errors.length, 'no error on the pages ' + errors.join('\n'));
   console.log(`${n} OK`); await b.close();

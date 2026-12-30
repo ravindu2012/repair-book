@@ -147,7 +147,7 @@ def settings_page() -> None:
     frappe.set_user(TABLET)
     with mock.patch("frappe.sessions.get_csrf_token", lambda: "x"):   # a console has no session of a browser
         start = repair.start()
-    check(start["shop"]["name"] == "Trial Motors" and start["canRead"] is False and start["logo"] == doc.logo, f"the page gets the head of the papers: {start['shop']}")
+    check(start["shop"]["name"] == "Trial Motors" and start["canRead"] is False and start["pen"] == 0 and start["logo"] == doc.logo, f"the page gets the head of the papers: {start['shop']}")
     check("claude_key" not in json.dumps(start) and not frappe.has_permission(repair.SETTINGS, "read"), "but the tablet never the settings themselves")
     frappe.set_user("Administrator")
     fill_in(read_handwriting=1, claude_key="made-up-key-for-the-test", reads_a_day=2)
@@ -501,7 +501,7 @@ def make_the_list() -> tuple:
     more = lambda **row: {"on_form": "Sales Invoice", "what": "Fixed value", **row}   # noqa: E731
     fields = [more(field="trial_type", value="Workshop"), more(field="trial_bike", what="Bike in the list"), more(field="trial_reg", what="Bike number"),
               more(field="trial_model", what="Make and model", on_form="Customer")]
-    return owner, by_number, more, fill_in(bike_list=BIKES, extra_fields=fields)
+    return owner, by_number, more, fill_in(bike_list=BIKES, extra_fields=fields, read_handwriting=1)   # the pen's lines without a key
 
 
 def with_a_list_of_bikes() -> None:
