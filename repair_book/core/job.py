@@ -356,6 +356,12 @@ def same_name(one, other) -> bool:
     return bool(one) and one == other
 
 
+def told(value) -> str:
+    """Lists have a 0 or a dash where nobody knew the answer. On a paper that is no chassis number and no phone."""
+    said = str(value or "").strip()
+    return "" if re.fullmatch(r"[\W_0]*|n[./]?a\.?|nil|none|null|unknown|not known", said, re.I) else said
+
+
 def known_bike(seen: list[dict], plate: str = "", chassis: str = "", sure: bool = True) -> dict:
     """One answer from what each place knows of a bike, the place trusted most first. Each has the bike's details, where
     it is `from`, the day it was sold or here (`when`) with the customer of that day, and the day we `bought` it. Its
@@ -363,18 +369,18 @@ def known_bike(seen: list[dict], plate: str = "", chassis: str = "", sure: bool 
     customer that a list of bikes names."""
     if not seen:
         return {}
-    out = {k: next((str(place[k]) for place in seen if place.get(k)), "") for k in BIKE}
-    nobody = {"name": "", "phone": "", "address": ""}
+    out = {k: next((said for place in seen if (said := told(place.get(k)))), "") for k in BIKE}
+    owner_of = lambda place: {k: told((place.get("customer") or {}).get(k)) for k in ("name", "phone", "address")}   # noqa: E731
     days = [place for place in seen if place.get("when")]
     last = max(days, key=lambda place: place["when"], default=None)
     if last and max((place.get("bought") or "" for place in seen)) > last["when"]:
-        last, owner = None, {}
+        last, owner = None, owner_of({})
     else:
-        owner = last["customer"] if last else next((place["customer"] for place in seen if any((place.get("customer") or {}).values())), {})
+        owner = owner_of(last or next((place for place in seen if any(owner_of(place).values())), {}))
     said = last or next((place for place in seen if not place.get("when")), {**seen[0], "from": "list"})
     other = (plate and out["plate"] and plate_key(out["plate"]) != plate_key(plate)) or (
         chassis and out["chassis"] and not chassis_key(out["chassis"]).endswith(chassis_key(chassis)))
-    return {**out, "plate": plate_said(out["plate"]), "customer": {**nobody, **owner},
+    return {**out, "plate": plate_said(out["plate"]), "customer": owner,
             "from": said["from"], "when": last["when"] if last else "", "sure": bool(sure and not other)}
 
 

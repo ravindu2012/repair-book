@@ -79,7 +79,7 @@
    "fieldtype": "Link",
    "label": "Cost Center",
    "options": "Cost Center",
-   "description": "Empty: the usual one of the company."
+   "description": "Empty: the usual one of the company, when it has one."
   },
   {
    "fieldname": "bill_column",
@@ -294,7 +294,7 @@
  "grid_page_length": 50,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-30 08:00:00.000000",
+ "modified": "2026-12-30 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "Repair Book",
  "name": "Repair Book Settings",

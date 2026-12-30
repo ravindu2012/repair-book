@@ -30,10 +30,13 @@ const ok = (is, what) => { n++; assert(is, 'FAILED: ' + what); console.log('ok  
     status: 'ready', plate: 'BKL-0001', brand: 'Honda', model: 'DIO BS6', customer: { name: 'Somebody Else ' + id, phone: '0715550129' }, lines: [{ id: 'a', name: 'Labour charges', work: 'labour', qty: 1, price: 900, done: true }] } }) }), uid);
   await p.goto(SITE + '/repair-book'); await p.locator('.card', { hasText: uid }).click(); await p.waitForTimeout(300);
   if (!(await p.locator('[data-a=toerp]').count())) await p.click('.steps [data-v=bill]');
-  await p.click('[data-a=toerp]'); await p.waitForSelector('.sheet .who'); await p.waitForTimeout(300); await p.screenshot({ path: OUT + '/list-3-whose.png' });
+  await p.route('**/repair_book.api.bill_ready', (r) => r.fulfill({ status: 417, json: { exc_type: 'ValidationError', _server_messages: JSON.stringify([JSON.stringify({ message: 'Row #<strong>1</strong>: something is wrong' })]) } }), { times: 1 });
+  await p.click('[data-a=toerp]'); await p.waitForSelector('.erp .warn'); await p.waitForTimeout(5000); await p.screenshot({ path: OUT + '/list-5-refused.png' });
+  ok(/not made.*something is wrong/.test((await p.innerText('.erp .warn')).replace(/\s+/g, ' ')), 'when the ERP refuses, its reason stays beside the button');
+  await p.click('[data-a=toerp]'); await p.waitForSelector('.sheet .who'); ok(!(await p.locator('.erp .warn').count()), 'and goes with the next try'); await p.waitForTimeout(300); await p.screenshot({ path: OUT + '/list-3-whose.png' });
   ok(await p.locator('.sheet .who').count() === 2 && /Listed Owner[\s\S]*this bike/.test(await p.locator('.sheet .who').first().innerText()), 'another name: it asks whose bill it is');
   await p.locator('.sheet .who').first().click(); await p.waitForSelector('.erp .no', { timeout: 15000 });
-  ok(/Kilometres/.test(await p.innerText('#toast')), 'it says what the office still has to fill in: ' + await p.innerText('#toast')); await p.screenshot({ path: OUT + '/list-4-bill.png' });
+  ok(/Kilometres/.test(await p.innerText('.erp .warn')), 'it says what the office still has to fill in: ' + await p.innerText('.erp .warn')); await p.screenshot({ path: OUT + '/list-4-bill.png' });
   const doc = (await (await office.context().request.get(`${SITE}/api/resource/Sales%20Invoice/${encodeURIComponent(await p.innerText('.erp .no'))}`)).json()).data;
   ok(doc.customer === 'Listed Owner' && doc.trial_type === 'Workshop' && doc.trial_bike === 'BKL-0001' && doc.docstatus === 0, 'a draft for the owner in the list, with the fields of the shop');
   ok(!errors.length, 'no error on the pages ' + errors.join('\n'));

@@ -186,6 +186,14 @@ class KnownBike(unittest.TestCase):
         self.assertEqual(book.known_bike([came, listed])["customer"]["name"], "Next", "who came with it last is asked first")
         self.assertEqual(book.known_bike([{**listed, "customer": {}}])["customer"]["name"], "")
 
+    def test_a_nought_in_a_list_is_no_answer(self):
+        for said in ("0", "00", " 0 ", "-", "--", "N/A", "na", "nil", "None", "Unknown", "", None, 0):
+            self.assertEqual(book.told(said), "", said)
+        for said in ("ME4JF39CDKT900001", "0771234567", "Nalin", "0A", "Nil Perera", "සුනිල්"):
+            self.assertEqual(book.told(said), said)
+        got = book.known_bike([{"from": "list", "plate": "BHZ-4410", "model": "DIO", "chassis": "0", "engine": "0", "customer": {"name": "Owner", "phone": "0", "address": "-"}}, {"from": "list", "engine": "JF39E1"}])
+        self.assertEqual((got["chassis"], got["engine"], got["customer"]), ("", "JF39E1", {"name": "Owner", "phone": "", "address": ""}))
+
     def test_make_and_model(self):
         for said, both in (("HONDA DIO BS6", ("Honda", "DIO BS6")), ("Honda - Dio 110", ("Honda", "Dio 110")), ("tvs/ntorq", ("TVS", "ntorq")), ("PULSAR 150", ("Bajaj", "PULSAR 150")),
                            ("Dio", ("Honda", "Dio")), ("HONDA", ("Honda", "")), ("KTM DUKE 200", ("", "KTM DUKE 200")), ("", ("", "")), (None, ("", ""))):

@@ -19,6 +19,8 @@ class RepairBookSettings(Document):
 		for field in ("warehouse", "cost_center"):
 			if self.get(field) and frappe.db.get_value(self.meta.get_options(field), self.get(field), "company") != self.company:
 				frappe.throw(f"{self.meta.get_label(field)}: {self.get(field)} is not of {self.company}.")
+		if not self.usual_cost_center():
+			frappe.throw(f"Choose the Cost Center: {self.company} has no usual one, and a bill needs it.")
 		if not self.outside_item:
 			self.outside_item = self.make_outside_item()
 		for field in ("labour_item", "outside_item"):
@@ -84,6 +86,14 @@ class RepairBookSettings(Document):
 				frappe.throw(f"{where}: {row.field} can only be one of: {', '.join(filter(None, (df.options or '').split(chr(10))))}.")
 			if df.fieldtype == "Link" and not frappe.db.exists(df.options, row.value):
 				frappe.throw(f"{where}: there is no {df.options} {row.value}.")
+
+	def usual_cost_center(self) -> str | None:
+		"""The one chosen here, else the usual one of the company, else the only one it has."""
+		if self.cost_center:
+			return self.cost_center
+		of_company = frappe.get_all("Cost Center", {"company": self.company, "is_group": 0, "disabled": 0}, pluck="name")
+		usual = frappe.db.get_value("Company", self.company, "cost_center")
+		return usual if usual in of_company else of_company[0] if len(of_company) == 1 else None
 
 	def make_outside_item(self) -> str:
 		"""An Item for the parts that are bought outside for one repair. The bill line says which part it was."""

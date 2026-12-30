@@ -447,6 +447,27 @@ def one_warehouse() -> None:
     fill_in()
 
 
+def no_usual_cost_center() -> None:
+    """A company without a usual cost center: the only one it has does, of two one must be chosen."""
+    frappe.set_user("Administrator")
+    usual, lines = frappe.db.get_value("Company", company(), "cost_center"), [line("a", "Labour", 1000, work="labour")]
+    second = frappe.db.get_value("Cost Center", {"cost_center_name": "Second", "company": company()})
+    if second:
+        frappe.delete_doc("Cost Center", second)
+    frappe.db.set_value("Company", company(), "cost_center", None)
+    fill_in()
+    made = bill("hhhhhh11", job(lines=lines, customer={"name": "Old Uncle", "phone": ""}))
+    check(frappe.db.get_value("Sales Invoice Item", {"parent": made["name"]}, "cost_center") == usual, "a company without a usual cost center: its only one is taken")
+    frappe.set_user("Administrator")
+    frappe.get_doc({"doctype": "Cost Center", "cost_center_name": "Second", "company": company(), "parent_cost_center": frappe.db.get_value("Cost Center", {"company": company(), "is_group": 1})}).insert()
+    refused(lambda: repair.make_bill("hhhhhh11"), "choose the Cost Center")
+    refused(fill_in, "Choose the Cost Center")
+    fill_in(cost_center=usual)
+    check(repair.make_bill("hhhhhh11")["docstatus"] == 0, "with one chosen the bill is made")
+    frappe.db.set_value("Company", company(), "cost_center", usual)
+    fill_in()
+
+
 def sold_often() -> None:
     frappe.set_user("Administrator")
     before = repair.items("", "", {}, "RB-102")[0]["sold"]
@@ -473,9 +494,9 @@ def make_the_list() -> tuple:
                         ("Sales Invoice", "trial_km", "Kilometres", "Data", None), ("Customer", "trial_model", "Bike Model", "Data", None)):
         frappe.get_doc({"doctype": "Custom Field", "dt": form, "fieldname": said[0], "label": said[1], "fieldtype": said[2], "options": said[3], "reqd": int(said[0] == "trial_km"), "insert_after": "customer_name"}).insert()
     owner = make_customer("Listed Owner", mobile_no="0715550121", address_line1="No. 5, Beach Road", city="Galle", country=frappe.get_cached_value("Company", company(), "country"))
-    by_number, walker = make_customer("BKL-0002", mobile_no="0715550122"), WALK_IN
+    by_number, walker, nobody = make_customer("BKL-0002", mobile_no="0715550122"), WALK_IN, make_customer("Owner Without Phone", mobile_no="0")
     for reg, customer, model, chassis, off in (("BKL-0001", owner, "HONDA DIO BS6", "ME4JF39CDKT900001", 0), ("SP BKL-0002", by_number, "PULSAR 150", "MD2A11CZ1KC900002", 0), ("BKL-0003", owner, "NAVI", "", 1),
-                                               ("BKL-0004", walker, "KTM DUKE", "", 0)):
+                                               ("BKL-0004", walker, "KTM DUKE", "", 0), ("BKL-0005", nobody, "NAVI", "0", 0)):
         frappe.get_doc({"doctype": BIKES, "reg": reg, "owner_is": customer, "sold_as": model, "frame": chassis, "motor": "ENG" + reg[-4:], "disabled": off}).insert()
     more = lambda **row: {"on_form": "Sales Invoice", "what": "Fixed value", **row}   # noqa: E731
     fields = [more(field="trial_type", value="Workshop"), more(field="trial_bike", what="Bike in the list"), more(field="trial_reg", what="Bike number"),
@@ -500,6 +521,8 @@ def with_a_list_of_bikes() -> None:
     two = repair.known("BKL-0002")
     check((two["customer"]["name"], two["customer"]["phone"], two["brand"], two["model"], two["plate"]) == ("", "0715550122", "Bajaj", "PULSAR 150", "BKL-0002"), "a customer named by the bike's number: the name stays open")
     check(repair.known("BKL-0003") == {} and repair.known("BKL-0004")["customer"]["name"] == "", "not a disabled bike, and a walk-in customer is no owner")
+    five = repair.known("BKL-0005")
+    check((five["chassis"], five["customer"]) == ("", {"name": "Owner Without Phone", "phone": "", "address": ""}), f"a 0 in the list is no number: {five}")
     check(raises(lambda: frappe.get_doc(BIKES, "BKL-0001").check_permission("read"), frappe.PermissionError), "the tablet's login still cannot open the list itself")
     # the bill
     work = [line("a", "Labour", 1000, work="labour")]
@@ -571,7 +594,7 @@ def run() -> None:
     RESULTS.clear()
     ground()
     try:
-        for part in (settings_page, who_may, jobs_of_two_tablets, photos, handwriting, items_of_a_part, known_bike, the_bill, whose_bill, another_customer, the_assessors_price, one_warehouse, sold_often, non_genuine, with_a_list_of_bikes):
+        for part in (settings_page, who_may, jobs_of_two_tablets, photos, handwriting, items_of_a_part, known_bike, the_bill, whose_bill, another_customer, the_assessors_price, one_warehouse, no_usual_cost_center, sold_often, non_genuine, with_a_list_of_bikes):
             print(f"\n{part.__name__}")
             part()
     finally:

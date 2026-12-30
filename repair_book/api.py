@@ -390,7 +390,7 @@ def _list_owner(row: dict) -> dict:
     owner = frappe.db.get_value("Customer", row.get("customer"), ["name", "customer_name", "mobile_no", "primary_address"], as_dict=True) if row.get("customer") else None
     if not owner or owner.name == settings().walk_in_customer:
         return {}
-    phone = owner.mobile_no or frappe.db.sql("""select p.phone from `tabContact Phone` p join `tabDynamic Link` l on l.parent = p.parent
+    phone = book.told(owner.mobile_no) or frappe.db.sql("""select p.phone from `tabContact Phone` p join `tabDynamic Link` l on l.parent = p.parent
         and l.parenttype = 'Contact' and l.link_doctype = 'Customer' and l.link_name = %s order by p.is_primary_mobile_no desc, p.idx limit 1""", owner.name)
     country = frappe.get_cached_value("Company", settings().company, "country")
     address = [book.text(frappe.utils.strip_html(piece)) for piece in re.split(r"<br\s*/?>|\n", owner.primary_address or "")]
@@ -526,7 +526,9 @@ def make_bill(uid: str, customer: str = "") -> dict:
             doc.update(dict.fromkeys(("customer_name", "contact_person", "contact_display", "contact_mobile", "contact_email", "customer_address",
                                       "address_display", "shipping_address_name", "shipping_address", "debit_to", "payment_terms_template", "tax_id")))
         rows = book.bill_rows(data, s.labour_item, s.outside_item)
-        center = s.cost_center or frappe.get_cached_value("Company", s.company, "cost_center")
+        center = s.usual_cost_center()
+        if not center:
+            frappe.throw(f"First choose the Cost Center in {SETTINGS}: {s.company} has no usual one.", title="Repair book")
         places = _places([r["item_code"] for r in rows if r.pop("stock", None)])
         doc.update({"company": s.company, "customer": party, "posting_date": nowdate(), "due_date": nowdate(), "update_stock": 1,
                     "cost_center": center, "ignore_pricing_rule": 1, "remarks": book.remarks(data, row.title),

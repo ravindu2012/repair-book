@@ -33,7 +33,7 @@ const W = {
   offline: ['ඉන්ටර්නෙට් නෑ. ලියන දේවල් ටැබ්ලට් එකේ තියෙනවා, ආවම ERP එකට යනවා.', 'No internet. What you write stays on the tablet and goes to the ERP later.'], login: ['ERP එකට ආයේ ලොග් වෙන්න ඕන. ලියපු දේවල් තියෙනවා.', 'Please log in to the ERP again. Nothing is lost.'], dologin: ['ලොග් වෙන්න', 'Log in'],
   stockof: ['ERP එකේ තියෙන ඒවා', 'In the ERP'], stock: ['ස්ටොක් {n}', '{n} in stock'], nostock: ['ස්ටොක් නෑ', 'none in stock'], often: ['නිතර යනවා', 'Sells often'], Original: ['ඔරිජිනල්', 'Original'], 'After market': ['ආෆ්ටර් මාකට්', 'After market'], noprice: ['ගාන නෑ', 'no price'], search: ['නම හරි පාර්ට් නම්බර් එක හරි', 'Name or part number'], nofound: ['හම්බ වුණේ නෑ. වෙන නමකින් හොයන්න.', 'Nothing found. Try another name.'], outside: ['අපේ ස්ටොක් එකෙන් නෙවෙයි', 'Not from our stock'], whichitem: ['ERP එකේ කොයි අයිටම් එකද?', 'Which Item in the ERP?'],
   erpbill: ['ERPNext බිල', 'ERPNext bill'], tobill: ['ERPNext එකට බිල යවන්න', 'Send the bill to ERPNext'], again: ['වෙනස් කරපු බිල ආයේ යවන්න', 'Send the changed bill again'], isdraft: ['Draft එකක්. ERPNext එකෙන් බලලා Submit කරන්න.', 'A draft. Check it in ERPNext and submit it.'], isdone: ['Submit කරලා ඉවරයි', 'Submitted'], pickfirst: ['මේ පාර්ට්ස් ERP එකේ මොනවද කියලා තෝරන්න', 'Say which Items these parts are'], differs: ['ERPNext බිලේ ගාන රු. {n}. මෙතන ගාන වෙනස්.', 'The ERPNext bill is Rs. {n}, which is not the sum here.'], billfirst: ['PDF එකේ බිල් නම්බර් එක එන්නේ ERPNext එකට යැව්වට පස්සේ.', 'The PDF gets its number once the bill is in ERPNext.'],
-  whose: ['බිල කාගේ නමටද?', 'Whose bill is it?'], thephone: ['ෆෝන් නම්බර් එක මේ නමට', 'has this phone number'], thebike: ['බයික් එක මේ නමට', 'has this bike'], walkin: ['බිල "{n}" නමට, නම remarks වල', 'To "{n}", with the name in the remarks'], nophone: ['කස්ටමර්ගේ මොබයිල් නම්බර් එකත් ලියන්න', 'Write the mobile number of the customer too'], officefills: ['Draft එක හැදුවා. ඔෆිස් එකෙන් පුරවන්න ඕන: {n}', 'The draft is made. The office still has to fill in: {n}'], newcust: ['අලුත් කස්ටමර්: {n}', 'New customer: {n}'], nomobile: ['මොබයිල් නම්බර් එකක් නෑ. බිල "{n}" නමට යනවා, නම බිලේ remarks වල තියෙනවා.', 'There is no mobile number. The bill goes to "{n}", with the name in the remarks.'], go: ['යවන්න', 'Send'],
+  whose: ['බිල කාගේ නමටද?', 'Whose bill is it?'], thephone: ['ෆෝන් නම්බර් එක මේ නමට', 'has this phone number'], thebike: ['බයික් එක මේ නමට', 'has this bike'], walkin: ['බිල "{n}" නමට, නම remarks වල', 'To "{n}", with the name in the remarks'], nophone: ['කස්ටමර්ගේ මොබයිල් නම්බර් එකත් ලියන්න', 'Write the mobile number of the customer too'], nobill: ['බිල හැදුණේ නෑ. ERP එක කියන්නේ: {n}', 'The bill was not made. The ERP says: {n}'], officefills: ['Draft එක හැදුවා. ඔෆිස් එකෙන් පුරවන්න ඕන: {n}', 'The draft is made. The office still has to fill in: {n}'], newcust: ['අලුත් කස්ටමර්: {n}', 'New customer: {n}'], nomobile: ['මොබයිල් නම්බර් එකක් නෑ. බිල "{n}" නමට යනවා, නම බිලේ remarks වල තියෙනවා.', 'There is no mobile number. The bill goes to "{n}", with the name in the remarks.'], go: ['යවන්න', 'Send'],
   from_job: ['මේ බයික් එක කලින් අපි ළඟට ඇවිත් තියෙනවා', 'This bike was here before'], from_list: ['ERP එකේ බයික් ලිස්ට් එකේ තියෙනවා', 'In the bike list of the ERP'], filled: ['හිස් තැන් පිරෙව්වා, බලලා හරිද කියලා බලන්න', 'Empty fields filled in, please check'], notowner: ['අයිතිකාරයා වෙනස්', 'Another owner now'], fill: ['විස්තර පුරවන්න', 'Fill in the details'], pdfready: ['PDF එක හැදුවා', 'The PDF is ready'], share: ['යවන්න, ප්‍රින්ට් කරන්න', 'Send or print'], download: ['ටැබ්ලට් එකට සේව් කරන්න', 'Save on the tablet'],
   takephoto: ['තව ෆොටෝ', 'More photos'], pfront: ['ඉස්සරහ', 'Front'], pback: ['පිටිපස්ස', 'Back'], pleft: ['වම් පැත්ත', 'Left side'], pright: ['දකුණු පැත්ත', 'Right side'], pplate: ['නම්බර් ප්ලේට් එක', 'Number plate'], pchassis: ['චැසි නම්බර් එක', 'Chassis number'], ptf: ['ඉස්සරහ ටයර් එක', 'Front tyre'], ptr: ['පිටිපස්සේ ටයර් එක', 'Rear tyre'], pdam: ['හානිය', 'Damage'], pletter: ['අනුමත ලිපිය', 'Approval letter'],
   nophoto: ['ෆොටෝ එක සේව් වුණේ නෑ. ආයේ ගන්න.', 'The photo was not saved. Take it again.'], notsaved: ['සේව් වුණේ නෑ. ඉන්ටර්නෙට් එක බලන්න.', 'Not saved. Check the internet.'], close: ['වහන්න', 'Close'], back: ['ආපහු', 'Back'],
@@ -308,7 +308,8 @@ function billView(j) {
 }
 function erpBox(j, total) {
   const b = j.bill, left = noItem(j), off = b && Math.abs(b.total - total) > 0.99, button = (label, cls) => `<button class="btn ${cls} wide ${ui.busy === 'erp' ? 'busy' : ''}" data-a="toerp" ${ui.busy ? 'disabled' : ''}>${ui.busy === 'erp' ? ico('spin') : ''}${label}</button>`;
-  return `<section class="erp"><h2>${t('erpbill')}</h2>${left.length ? `<p class="tell">${t('pickfirst')}</p>${left.map((l) => `<button class="fix" data-a="pickitem" data-id="${esc(l.id)}">${esc(lineName(l))}</button>`).join('')}` : ''}
+  const said = ui.erpSaid && ui.erpSaid.id === j.id && !(b && b.docstatus) ? `<p class="warn" role="alert">${esc(ui.erpSaid.text)}</p>` : '';
+  return `<section class="erp"><h2>${t('erpbill')}</h2>${said}${left.length ? `<p class="tell">${t('pickfirst')}</p>${left.map((l) => `<button class="fix" data-a="pickitem" data-id="${esc(l.id)}">${esc(lineName(l))}</button>`).join('')}` : ''}
   ${b ? `<p class="no">${esc(b.name)}</p><p class="${b.docstatus ? 'good' : 'tell'}">${t(b.docstatus ? 'isdone' : 'isdraft')}</p>${off ? `<p class="warn">${t('differs', { n: rs(b.total) })}</p>` : ''}${b.docstatus ? '' : button(t('again'), 'quiet')}` : button(t('tobill'), 'red')}</section>`;
 }
 
@@ -464,13 +465,14 @@ function itemSheet(j, l) {
 }
 const noItem = (j) => linesFor(j, 'invoice').filter((l) => l.work === 'new' && !(l.item && l.item.code) && !l.outside);
 
-/* The final bill goes to the ERP as a draft */
+/* The final bill goes to the ERP as a draft. What the ERP answers stays beside the button: a message that goes away is missed. */
+const erpSaid = (j, e) => { ui.erpSaid = { id: j.id, text: e.offline ? t('offline') : t('nobill', { n: e.message }) }; };
 async function toErp(j) {
   if (ui.busy) return;
   if (noItem(j).length) return itemSheet(j, noItem(j)[0]);
-  ui.busy = 'erp'; render();
+  ui.busy = 'erp'; ui.erpSaid = null; render();
   let r = null;
-  try { r = await store.billReady(j); } catch (e) { toast(e.offline ? t('offline') : e.message); }
+  try { r = await store.billReady(j); } catch (e) { erpSaid(j, e); }
   ui.busy = ''; render();
   if (!r) return;
   const same = r.customers.filter((c) => c.same);
@@ -481,8 +483,8 @@ async function toErp(j) {
   over.onclick = (e) => { const b = e.target.closest('[data-s]'); if (e.target === over) return shut(); if (!b) return; shut(); if (b.dataset.s === 'pick') sendBill(j, b.dataset.v); };
 }
 async function sendBill(j, customer) {
-  ui.busy = 'erp'; render();
-  try { j.bill = await store.makeBill(j, customer); if (j.bill.open) toast(t('officefills', { n: j.bill.open.join(', ') })); } catch (e) { toast(e.offline ? t('offline') : e.message); }
+  ui.busy = 'erp'; ui.erpSaid = null; render();
+  try { j.bill = await store.makeBill(j, customer); if (j.bill.open) ui.erpSaid = { id: j.id, text: t('officefills', { n: j.bill.open.join(', ') }) }; } catch (e) { erpSaid(j, e); }
   ui.busy = ''; render();
 }
 /** A finished PDF. Safari shares a file only right after a tap, so the tap comes when the file is there. */
