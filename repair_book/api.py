@@ -7,6 +7,7 @@ reads the name, price and stock of parts, it finds a customer only by the whole 
 the accounts it writes is a DRAFT Sales Invoice, which staff check and submit in the ERP."""
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import re
@@ -75,8 +76,8 @@ def jobs(mark: str | None = None) -> dict:
     _check()
     rows = _numbers()
     bills = _bills(rows)
-    now = f"{len(rows)}:{sum(cint(r.rev) for r in rows)}:{max((str(r.modified) for r in rows), default='')}:" + str(
-        sum(b["docstatus"] + 1 for b in bills.values())) + f":{sum(b['total'] for b in bills.values()):.2f}"
+    now = f"{len(rows)}:{sum(cint(r.rev) for r in rows)}:{max((str(r.modified) for r in rows), default='')}:" + hashlib.sha256(
+        json.dumps(bills, sort_keys=True, default=str).encode()).hexdigest()[:16]    # the name too: an amended bill has a new one
     if mark == now:
         return {"mark": now, "same": 1}
     return {"mark": now, "revs": {r.name: cint(r.rev) for r in rows}, "bills": bills}

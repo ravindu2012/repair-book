@@ -371,6 +371,7 @@ def the_bill() -> None:
     # cancelled and corrected
     frappe.set_user("Administrator")
     doc.reload()
+    seen = repair.jobs()
     doc.cancel()
     check(repair._bill(made["name"]) is None, "a cancelled bill is no bill")
     better = frappe.copy_doc(doc)
@@ -378,6 +379,10 @@ def the_bill() -> None:
     better.docstatus = 0
     better.insert()
     check(repair._bill(made["name"])["name"] == better.name, f"the corrected one is found: {better.name}")
+    frappe.db.set_value("Sales Invoice", better.name, "docstatus", 1)    # as when it is submitted, without its postings
+    now = repair.jobs(seen["mark"])
+    check("same" not in now and now["bills"]["cccccc11"]["name"] == better.name, "an open tablet gets the new number, also with the same total")
+    frappe.db.set_value("Sales Invoice", better.name, "docstatus", 0)
     better.delete()
     frappe.set_user(TABLET)
     fresh = repair.make_bill("cccccc11")

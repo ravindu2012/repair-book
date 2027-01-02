@@ -124,7 +124,7 @@ class Items(unittest.TestCase):
 
     def test_the_names_of_bike_lists(self):
         """A bike that filled itself in is called 'Dio 110 On Light, Matt Gray', not 'Dio BS-4, Grey'."""
-        for model, year, chassis, bs in (("Dio BS-4", "", "", "4"), ("Dio 110 On Light", "", "", "4"), ("Dio 110 Two Tone", "2015", "", "3"),
+        for model, year, chassis, bs in (("Dio BS-4", "", "", "4"), ("Dio 110 On Light", "", "", "4"), ("Dio DX", "", "", "4"), ("Dio 110 Two Tone", "2015", "", "3"),
                                          ("Dio 110 DX", "2019", "ME4JF39RMKW000001", "4"), ("Dio 110 DX", "2021", "", "6"), ("DIO DLX", "", "", "6"),
                                          ("Dio 110 DX", "", "ME4JF98FKNW000001", "6"), ("Dio", "", "", ""), ("Pulsar 150", "2018", "", "")):
             self.assertEqual(book.bs_version({"model": model, "year": year, "chassis": chassis}), bs, (model, year, chassis))

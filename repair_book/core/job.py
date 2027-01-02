@@ -197,7 +197,7 @@ def bs_version(bike: dict) -> str:
     year = int(re.sub(r"\D", "", str(bike.get("year") or ""))[:4] or 0)
     if chassis.startswith(("ME4JF98", "ME4JF99")) or re.search(r"\b(?:125|STD|DLX|SMART)\b", model) or year > 2020:
         return "6"
-    if re.search(r"ON LIGHT", model) or 2017 <= year <= 2019:
+    if re.search(r"ON LIGHT|\bDX\b", model) or 2017 <= year <= 2019:
         return "4"
     return "3" if re.search(r"(?:TWO|SINGLE) TONE", model) or 2012 <= year <= 2016 else ""
 
