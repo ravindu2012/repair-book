@@ -121,7 +121,7 @@ def save(uid: str, data: dict | str, rev: int = 0) -> dict:
 def remove(uid: str) -> dict:
     _check()
     uid = _uid(uid)
-    row = frappe.db.get_value(JOB, uid, ["name", "sales_invoice"], as_dict=True)
+    row = _locked(uid, ["name", "sales_invoice"])   # its bill may be made just now
     if row and _bill(row.sales_invoice):
         frappe.throw(f"This job has the bill {row.sales_invoice} in the ERP, so it stays.", title="Repair book")
     if row:
@@ -437,10 +437,10 @@ def _bills(rows: list[dict]) -> dict[str, dict]:
 
 def _customers_with(phone: str) -> list[dict]:
     """The customers with this whole mobile number, on the customer itself or on a contact of theirs."""
-    number = book.mobile(phone)
+    number = book.mobile(book.first_mobile(phone))
     if not number:
         return []
-    nine = f"%{number[3:]}"
+    nine = f"%{number[3:]}%"   # the ERP's own field may hold two numbers as well
     bare = "replace(replace(replace(ifnull({0}, ''), ' ', ''), '-', ''), '+', '')"
     names = set(frappe.db.sql_list(f"select name from `tabCustomer` where disabled = 0 and {bare.format('mobile_no')} like %s limit 10", nine))
     names |= set(frappe.db.sql_list(f"""select l.link_name from `tabContact Phone` p join `tabDynamic Link` l on l.parent = p.parent
@@ -464,8 +464,18 @@ def _bill_customers(data: dict) -> list[dict]:
     return list(found.values())
 
 
+def _locked(uid: str, fields: list[str]):
+    """The job for this request alone. MariaDB shows a request the ERP as it was at its first read, so a bill or customer
+    that another tablet made while this one waited for the lock would stay unseen: the commit (nothing is written yet)
+    lets it read anew."""
+    frappe.get_meta(JOB)
+    frappe.db.commit()
+    return frappe.db.get_value(JOB, uid, fields, as_dict=True, for_update=True)
+
+
 def _job(uid: str, lock: bool = False):
-    row = frappe.db.get_value(JOB, _uid(uid), ["name", "rev", "sales_invoice", "title", "data"], as_dict=True, for_update=lock)
+    fields = ["name", "rev", "sales_invoice", "title", "data"]
+    row = _locked(_uid(uid), fields) if lock else frappe.db.get_value(JOB, _uid(uid), fields, as_dict=True)
     if not row:
         frappe.throw("This job is not in the ERP.", title="Repair book")
     return row, json.loads(row.data)
@@ -477,7 +487,7 @@ def bill_ready(uid: str) -> dict:
     _check()
     row, data = _job(uid)
     return {"bill": _bill(row.sales_invoice), "customers": _bill_customers(data),
-            "mobile": book.mobile(data["customer"].get("phone")), "missing": book.without_item(data),
+            "mobile": book.mobile(book.first_mobile(data["customer"].get("phone"))), "missing": book.without_item(data),
             "total": book.bill_total(data), "walkIn": settings().walk_in_customer or ""}
 
 
@@ -531,7 +541,7 @@ def make_bill(uid: str, customer: str = "") -> dict:
             frappe.throw(f"First choose the Cost Center in {SETTINGS}: {s.company} has no usual one.", title="Repair book")
         places = _places([r["item_code"] for r in rows if r.pop("stock", None)])
         doc.update({"company": s.company, "customer": party, "posting_date": nowdate(), "due_date": nowdate(), "update_stock": 1,
-                    "cost_center": center, "ignore_pricing_rule": 1, "remarks": book.remarks(data, row.title),
+                    "cost_center": center, "ignore_pricing_rule": 1, "remarks": book.remarks(data, row.title, party == settings().walk_in_customer),
                     "apply_discount_on": "Grand Total", "discount_amount": min(flt(data.get("discount")), sum(r["qty"] * r["rate"] for r in rows)),
                     "additional_discount_percentage": 0, "is_pos": 0, "payment_schedule": [], "items": []})
         own = frappe.db.get_value("Customer", party, ["customer_group", "territory"], as_dict=True) or {}
@@ -574,7 +584,7 @@ def _places(codes: list[str]) -> dict[str, str]:
 def _party(data: dict, picked: str, user: str) -> str:
     """The customer of the bill: the one staff picked of those with this mobile number or this bike, the only one there
     is, or a new one. Without a mobile number it goes to the walk-in customer, and the name stands in the remarks."""
-    name, phone = book.text(data["customer"].get("name")), data["customer"].get("phone")
+    name, phone = book.text(data["customer"].get("name")), book.first_mobile(data["customer"].get("phone"))
     found = _bill_customers(data)
     if picked and picked != "new":
         if picked not in [c["name"] for c in found]:

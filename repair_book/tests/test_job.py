@@ -158,6 +158,10 @@ class KnownBike(unittest.TestCase):
         self.assertEqual(book.first_mobile("", "0110000343", "0715550101 / 0725550101"), "0715550101")
         self.assertEqual(book.first_mobile(None, "0110000343", ""), "0110000343", "a land line is better than nothing")
         self.assertEqual(book.first_mobile("", None), "")
+        for said in ("071 555 0101 072 555 0101", "Nimal 071-5550101 (wife 0725550101)", "071 555 0101 ext 2", "(071) 555 0101, 2", "+94 71 555 0101 72"):
+            self.assertEqual(book.mobile(book.first_mobile(said)), "+94715550101", said)
+        for said in ("041 225 3343", "200071555010", "0771234", "041 225 3343 / 011 255 5555"):
+            self.assertEqual(book.mobile(book.first_mobile(said)), "", said)
 
     USED = {"plate": "BHZ4410", "brand": "Honda", "model": "Dio 110 DX", "chassis": "ME4JF39RMKW000001"}
 

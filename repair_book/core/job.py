@@ -263,11 +263,14 @@ def best(items: list[dict], wanted: list, job: dict, side: str = "", most: int =
 
 # ---------------------------------------------------------------- the final bill
 
-def remarks(data: dict, title: str) -> str:
+def remarks(data: dict, title: str, walk_in: bool = False) -> str:
+    """What the bill says about the job. On a walk-in bill also whose it is: nothing else there tells."""
+    customer = data["customer"] if walk_in else {}
     ins = data["ins"] if data.get("insured") else {}
     said = [("Repair book", title), ("Vehicle", data.get("plate")),
             ("Bike", " ".join(str(data.get(k) or "") for k in ("brand", "model")).strip()), ("Chassis", data.get("chassis")),
             ("Insurance", ins.get("company")), ("Claim", ins.get("claim")), ("Approval", ins.get("ref"))]
+    said += [("Customer", customer.get("name")), ("Phone", customer.get("phone")), ("Address", customer.get("address"))]
     return "\n".join(f"{label}: {text(value)}" for label, value in said if text(value))
 
 
@@ -303,11 +306,16 @@ def mobile(value) -> str:
     return f"+94{digits}" if re.fullmatch(r"7\d{8}", digits) else ""
 
 
+# a mobile number among other words: "Nimal 071 555 0101 (wife 072 555 0101)"
+MOBILE = re.compile(r"(?<!\d)(?:\+?94|0094|0)?[ .()-]{0,2}7\d(?:[ .()-]{0,2}\d){7}(?!\d)")
+
+
 def first_mobile(*said) -> str:
     """The first Sri Lanka mobile number of these fields, one of which may hold two; else what stands in the first."""
     said = [text(value) for value in said if text(value)]
     every = [part.strip() for value in said for part in re.split(r"[/,;|]|\s{2,}", value)]
-    return next((part for part in every if mobile(part)), said[0] if said else "")
+    inside = (found.group() for value in said if (found := MOBILE.search(value)))
+    return next((part for part in every if mobile(part)), None) or next(inside, said[0] if said else "")
 
 
 # ---------------------------------------------------------------- a bike we know

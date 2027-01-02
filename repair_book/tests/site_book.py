@@ -7,6 +7,7 @@ from __future__ import annotations
 import copy
 import io
 import json
+import threading
 from contextlib import contextmanager
 from types import SimpleNamespace
 from unittest import mock
@@ -399,10 +400,54 @@ def whose_bill() -> None:
     refused(lambda: repair.make_bill("dddddd13", WALK_IN), "does not have the mobile")
     walk = bill("dddddd14", job(lines=one, customer={"name": "Old Uncle", "phone": "011 000 0343"}))
     check(walk["customer"] == WALK_IN, "no mobile number: the walk-in customer")
+    said = frappe.db.get_value("Sales Invoice", walk["name"], "remarks")
+    check("Customer: Old Uncle" in said and "Phone: 0" in said, f"and the remarks say whose bill it is: {said!r}")
+    check("Customer:" not in frappe.db.get_value("Sales Invoice", first["name"], "remarks"), "a bill of a real customer needs no such line")
     refused(lambda: bill("dddddd15", job(lines=one, customer={"name": "", "phone": "0715550109"})), "name")
     refused(lambda: bill("dddddd16", job(lines=[line("a", "Mirror", 900)])), "Pick the Item")
     refused(lambda: bill("dddddd17", job(lines=[line("a", "Labour", 0, work="labour")])), "no price")
     refused(lambda: bill("dddddd18", job(lines=[line("a", "Labour", 5, work="labour", done=False)])), "Nothing is ticked")
+
+
+def bill_args(uid: str, data: dict, rev: int = 0) -> tuple[str]:
+    frappe.set_user(TABLET)
+    repair.save(uid, data, rev)
+    return (uid,)
+
+
+def bill_of(uid: str, data: dict) -> dict:
+    return repair.bill_ready(*bill_args(uid, data))
+
+
+def two_at_once() -> None:
+    """Another tablet makes the bill after this request began to read: this one must see that bill."""
+    one = [line("a", "Labour", 1000, work="labour")]
+    site, made = frappe.local.site, []
+
+    def other(uid: str) -> None:
+        frappe.init(site)
+        frappe.connect()
+        try:
+            frappe.set_user(TABLET)
+            made.append(repair.make_bill(uid))
+            frappe.db.commit()
+        finally:
+            frappe.destroy()
+
+    for uid, name in (("hhhhhh11", "Race One"), ("hhhhhh12", "Race Two")):
+        bill_args(uid, job(lines=one, customer={"name": name, "phone": {"hhhhhh11": "0715550118", "hhhhhh12": "0715550119"}[uid]}))
+        frappe.db.commit()
+        frappe.db.get_value(repair.JOB, uid, "rev")
+        frappe.db.get_value("Sales Invoice", {}, "name")   # from here on this request reads the ERP as it was now
+        tablet = threading.Thread(target=other, args=(uid,))
+        tablet.start()
+        tablet.join()
+        if uid == "hhhhhh11":
+            check(raises(lambda: repair.remove("hhhhhh11"), frappe.ValidationError, "has the bill"), "a job is not deleted under its new bill")
+            check(frappe.db.exists(repair.JOB, uid), "and is still there")
+        else:
+            check(repair.make_bill(uid)["name"] == made[-1]["name"], "a second Send gives the same draft, not a second bill")
+    frappe.db.commit()
 
 
 def another_customer() -> None:
@@ -418,6 +463,12 @@ def another_customer() -> None:
     frappe.set_user(TABLET)
     odd = repair.save("ffffff12", job(customer={"name": "Two Phones", "phone": "071 555 0106 / 072 555 0106 (wife)", "address": ""}))
     check(odd["rev"] == 1, "two numbers in the phone field do not stop the job")
+    frappe.db.set_value("Contact Phone", frappe.db.get_value("Contact Phone", {"parent": new.contact_person}, "name"), "phone", "0715550105 / 0725550105")
+    frappe.db.set_value("Customer", second["customer"], "mobile_no", "0715550105 / 0725550105")
+    ready = bill_of("ffffff14", job(lines=one, customer={"name": "Right Rider", "phone": "071 555 0105 (wife 072 555 0106)"}))
+    check(ready["mobile"] == "+94715550105" and [c["name"] for c in ready["customers"]] == [second["customer"]], f"the first of two numbers finds the customer: {ready}")
+    two = repair.make_bill(*bill_args("ffffff12", job(lines=one, customer={"name": "Two Phones", "phone": "071 555 0106 / 072 555 0106 (wife)", "address": ""}), 1))
+    check(frappe.db.get_value("Customer", two["customer"], "mobile_no") == "+94715550106", f"and makes a new one, not the walk-in: {two}")
     bad = "<img src=x onerror=alert(1)>"
     held = repair.save("ffffff13", job(type=bad, photos={"length": bad}, lines=[{**line("a", bad, 1), "work": bad, "code": bad, "side": bad}]))["data"]
     check((held["type"], held["photos"], held["lines"][0]["work"], held["lines"][0]["code"], held["lines"][0]["side"]) == ("scooter", [], "new", "", ""),
@@ -594,7 +645,7 @@ def run() -> None:
     RESULTS.clear()
     ground()
     try:
-        for part in (settings_page, who_may, jobs_of_two_tablets, photos, handwriting, items_of_a_part, known_bike, the_bill, whose_bill, another_customer, the_assessors_price, one_warehouse, no_usual_cost_center, sold_often, non_genuine, with_a_list_of_bikes):
+        for part in (settings_page, who_may, jobs_of_two_tablets, photos, handwriting, items_of_a_part, known_bike, the_bill, whose_bill, another_customer, two_at_once, the_assessors_price, one_warehouse, no_usual_cost_center, sold_often, non_genuine, with_a_list_of_bikes):
             print(f"\n{part.__name__}")
             part()
     finally:
